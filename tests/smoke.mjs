@@ -23,20 +23,20 @@ assert(css.includes('prefers-reduced-motion: reduce') && css.includes('pointer-e
 for (const id of ['works','skills','method','about','top']) assert(html.includes('id="'+id+'"'));
 
 function mock(reduce = false, fine = true) {
-  const handlers = {}, queued = new Map(), stopColors = [];
+  const handlers = {}, queued = new Map(), colors = [];
   let seq = 0, transform = null, paints = 0;
   const ctx = {
     setTransform(...a) { transform = a; },
     clearRect() { paints++; },
-    createRadialGradient() { return { addColorStop(...a) { stopColors.push(a); } }; },
-    fillRect(){}, beginPath(){}, arc(){}, fill(){}, moveTo(){}, lineTo(){}, stroke(){}
+    set fillStyle(value){colors.push(value);},
+    beginPath(){}, roundRect(){}, fill(){}
   };
-  const canvas = { getContext(){ return ctx; } };
+  const canvas = { getContext(){ return ctx; }, getBoundingClientRect(){return {top:0,left:0,bottom:844};} };
   const media = {matches: reduce, addEventListener(k,fn){ handlers.media=fn; }};
   const document = {hidden:false, getElementById(){return canvas;}, addEventListener(k,fn){handlers[k]=fn;}, documentElement:{addEventListener(k,fn){handlers[k]=fn;}}};
   const window = {innerWidth:fine?1440:390, innerHeight:844, devicePixelRatio:3, matchMedia(q){return q.includes('reduced')?media:{matches:fine};}, addEventListener(k,fn){handlers[k]=fn;}};
   vm.runInNewContext(script,{window,document,Math,Array,requestAnimationFrame(fn){queued.set(++seq,fn);return seq;},cancelAnimationFrame(id){queued.delete(id);}});
-  return { handlers, queued, stopColors, media, document, canvas, tick(time){const [id,fn]=queued.entries().next().value;queued.delete(id);fn(time);}, get transform(){return transform;}, get paints(){return paints;} };
+  return { handlers, queued, colors, media, document, canvas, tick(time){const [id,fn]=queued.entries().next().value;queued.delete(id);fn(time);}, get transform(){return transform;}, get paints(){return paints;} };
 }
 const desk = mock();
 assert.deepEqual(desk.transform,[1.5,0,0,1.5,0,0]);
@@ -44,7 +44,7 @@ assert.equal(desk.canvas.width,2160);
 assert.equal(desk.queued.size,1);
 desk.handlers.pointermove({pointerType:'mouse',clientX:200,clientY:200});
 for (let t=40;t<=240;t+=40) desk.tick(t);
-assert(desk.stopColors.some(([_, color])=>color.startsWith('rgba(94,208,185,') && !color.endsWith(',0)')));
+assert(desk.colors.some(color => Number(color.match(/hsla\(\d+, (\d+)%/)[1]) > 40));
 desk.document.hidden=true; desk.handlers.visibilitychange();
 assert.equal(desk.queued.size,0);
 desk.document.hidden=false; desk.handlers.visibilitychange();
@@ -57,5 +57,5 @@ assert(reduced.paints>=1);
 const phone = mock(false,false);
 phone.handlers.pointermove({pointerType:'touch',clientX:10,clientY:10});
 phone.tick(40);
-assert(!phone.stopColors.some(([_,color])=>color.startsWith('rgba(94,208,185,')));
+assert(phone.colors.every(color => Number(color.match(/hsla\(\d+, (\d+)%/)[1]) === 40));
 console.log('PASS: 21 unique works, group totals, excluded projects, enterprise card, navigation, CSP, responsive rules, mouse glow, touch exclusion, reduced motion, background pause, DPR cap');

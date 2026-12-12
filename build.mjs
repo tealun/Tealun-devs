@@ -53,79 +53,60 @@ const html = `<!doctype html>
 <link rel="canonical" href="https://dev.tealun.com/">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:site" content="@TealunDu">
-<meta name="theme-color" content="#0a1019">
+<meta name="theme-color" content="#171615">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/styles.css">
 <script src="/ambient.js" defer></script>
 </head>
 <body>
-<canvas id="ambient" aria-hidden="true"></canvas>
+
 <a class="skip" href="#works">跳到作品</a>
 <header class="site-header"><div class="shell nav">
-<a class="wordmark" href="#top" aria-label="Tealun 首页"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none"><path d="M4 8h24M16 8v21" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/><circle cx="24" cy="20" r="2" fill="currentColor"/></svg></span><span>tealun<span class="brand-period">.</span></span></a>
-<nav aria-label="主要导航"><a href="#works">作品</a><a href="#skills">技能</a><a href="#method">方法</a><a href="#about">关于</a></nav>
+<a class="wordmark" href="#top" aria-label="Tealun 首页"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none"><path d="M4 8h24M16 8v21" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/><circle cx="24" cy="20" r="2" fill="currentColor"/></svg></span><span>tealun<span class="brand-period"> / devs</span></span></a>
+<nav aria-label="主要导航"><a href="#works">产品</a><a href="#tools">工具</a><a href="#skills">技能</a><a href="#about">关于</a></nav>
 <a class="header-link" href="https://github.com/tealun">GitHub ${arrow}</a>
 </div></header>
 <main id="top">
-<section class="hero shell" aria-labelledby="hero-title">
+<section class="hero" aria-labelledby="hero-title">
+<canvas id="ambient" aria-hidden="true"></canvas>
+<div class="hero-inner shell">
 <div class="hero-content"><p class="eyebrow hero-eyebrow"><span class="signal-dot"></span>${esc(p.eyebrow)}</p>
 <h1 id="hero-title">${p.lead.map((l, i) => `<span class="${i === 1 ? 'hero-accent' : ''}">${esc(l)}</span>`).join('')}</h1>
 <p class="hero-intro">${esc(p.intro)}</p>
-<div class="hero-actions"><a class="button button--primary" href="#works">探索作品 <span aria-hidden="true">↓</span></a><a class="button button--secondary" href="#method">我的创造方法 <span aria-hidden="true">↗</span></a></div>
-</div>
-<div class="hero-visual" aria-hidden="true">
-  <div class="visual-aura"></div>
-  <svg viewBox="0 0 550 550" fill="none" class="orbit-visual">
-   <defs><linearGradient id="orbit-color" x1="45" y1="70" x2="490" y2="470" gradientUnits="userSpaceOnUse"><stop stop-color="#a6f6df"/><stop offset=".52" stop-color="#759dcb"/><stop offset="1" stop-color="#af9cf5" stop-opacity=".25"/></linearGradient><radialGradient id="nucleus"><stop stop-color="#c9f9e8"/><stop offset=".28" stop-color="#68cdbd"/><stop offset="1" stop-color="#5b78bc" stop-opacity="0"/></radialGradient></defs>
-   <circle cx="275" cy="275" r="229" stroke="#b8d2de" stroke-opacity=".13" stroke-dasharray="2 9"/>
-   <circle cx="275" cy="275" r="187" stroke="#b8d2de" stroke-opacity=".12"/>
-   <circle cx="275" cy="275" r="124" stroke="#b8d2de" stroke-opacity=".12"/>
-   <g class="orbital-rings" stroke="url(#orbit-color)">
-    <ellipse cx="275" cy="275" rx="220" ry="86" transform="rotate(-32 275 275)" stroke-opacity=".68"/>
-    <ellipse cx="275" cy="275" rx="220" ry="86" transform="rotate(32 275 275)" stroke-opacity=".48"/>
-    <ellipse cx="275" cy="275" rx="105" ry="223" transform="rotate(18 275 275)" stroke-opacity=".48"/>
-    <ellipse cx="275" cy="275" rx="105" ry="223" transform="rotate(-18 275 275)" stroke-opacity=".24"/>
-   </g>
-   <circle cx="275" cy="275" r="108" fill="url(#nucleus)" opacity=".45"/>
-   <circle cx="275" cy="275" r="44" fill="#111c27" stroke="#a4e4d5" stroke-opacity=".75"/>
-   <path d="M254 260h42M275 260v35" stroke="#c7fae8" stroke-width="5" stroke-linecap="round"/>
-   <circle cx="295" cy="289" r="3" fill="#aaf8da"/>
-   <g class="orbit-points"><circle cx="111" cy="172" r="4" fill="#b8fce5"/><circle cx="425" cy="386" r="4" fill="#a4b6f5"/><circle cx="342" cy="68" r="3.5" fill="#a1edda"/><circle cx="460" cy="179" r="2.5" fill="#b4d4f7"/><circle cx="193" cy="458" r="3.5" fill="#c3e5f9"/></g>
-   <path d="M27 275h31m434 0h31M275 27v31m0 434v31" stroke="#c1d6e1" stroke-opacity=".25"/>
-  </svg>
-  <span class="visual-label visual-label--top"><i></i> IDEA / 01</span><span class="visual-label visual-label--right"><i></i> AI / 02</span><span class="visual-label visual-label--bottom"><i></i> PRODUCT / 03</span>
-  <div class="visual-caption">A CREATIVE SYSTEM <span>© TEALUN</span></div>
+<div class="hero-actions"><a class="button button--primary" href="#works">浏览作品 <span aria-hidden="true">↓</span></a><a class="button button--secondary" href="#about">关于我 <span aria-hidden="true">↗</span></a></div>
 </div>
 <div class="hero-stats" aria-label="作品集概览">
 <div class="stat-total"><strong>${String(site.works.length).padStart(2,'0')}</strong><span>已收录作品</span></div>
-<div><strong>${String(products.length).padStart(2,'0')}</strong><span>产品</span></div><div><strong>${String(tools.length).padStart(2,'0')}</strong><span>工具与实践</span></div><div><strong>${String(skills.length).padStart(2,'0')}</strong><span>AI 技能</span></div>
-<p class="stat-date">UPDATED<br>${esc(site.dataAsOf)}</p>
+<div><strong>${String(products.length).padStart(2,'0')}</strong><span>产品</span></div><div><strong>${String(tools.length).padStart(2,'0')}</strong><span>工具</span></div><div><strong>${String(skills.length).padStart(2,'0')}</strong><span>AI 技能</span></div>
+
 </div>
+</div>
+<div class="hero-end" aria-hidden="true"></div>
 </section>
 <section id="works" class="section shell" aria-labelledby="products-heading">
-${sectionHead('01','产品与创作','PRODUCTS',products.length).replace('<h2>','<h2 id="products-heading">')}
-<p class="section-intro">从学习、时间管理到专业摄影和行业实训，探索 AI 与真实需求之间的交集。</p>
+${sectionHead('01','产品 / Products','PRODUCTS',products.length).replace('<h2>','<h2 id="products-heading">')}
+<p class="section-intro">从学习、时间管理、专业摄影到行业实训。每个产品都从具体的需要出发。</p>
 <div class="feature-grid">${major.map(card).join('\n')}</div>
 <div class="compact-grid product-compact">${minor.map(small).join('\n')}</div>
 </section>
 <section id="tools" class="section shell" aria-labelledby="tools-heading">
-${sectionHead('02','工具与实践','TOOLS & EXPERIMENTS',tools.length).replace('<h2>','<h2 id="tools-heading">')}
-<p class="section-intro">一些从日常工作和个人兴趣里生长出来的工具。它们解决具体的问题，也留下探索的过程。</p>
+${sectionHead('02','工具 / Tools','TOOLS & EXPERIMENTS',tools.length).replace('<h2>','<h2 id="tools-heading">')}
+<p class="section-intro">解决工作与生活中的具体问题。</p>
 <div class="compact-grid">${tools.map(small).join('\n')}</div>
 </section>
 <section id="skills" class="section shell" aria-labelledby="skills-heading">
-${sectionHead('03','让 AI 更懂如何创造','SKILLS & WORKFLOWS',skills.length).replace('<h2>','<h2 id="skills-heading">')}
-<p class="section-intro">将开发、设计和内容创作中的真实经验，整理为可复用的 AI 技能。</p>
+${sectionHead('03','AI 技能 / Skills','SKILLS & WORKFLOWS',skills.length).replace('<h2>','<h2 id="skills-heading">')}
+<p class="section-intro">把开发、设计与内容创作经验，变为 AI 可执行的工作流。</p>
 ${skills.filter(w => w.featured).map(flagship).join('')}
 <div class="compact-grid skills-grid">${skills.filter(w => !w.featured).map(small).join('\n')}</div>
 </section>
 <section id="method" class="section shell method" aria-labelledby="method-heading">
-<header class="section-head"><div><p class="eyebrow"><span class="section-number">04</span> / HOW I BUILD</p><h2 id="method-heading">创造不是一次性的灵感。</h2></div></header>
+<header class="section-head"><div><p class="eyebrow"><span class="section-number">04</span> / HOW I BUILD</p><h2 id="method-heading">从想法到作品。</h2></div></header>
 <p class="section-intro">${esc(site.method.intro)}</p>
 <ol class="method-grid">${site.method.steps.map((s,i)=>`<li><span class="method-no">0${i+1}</span><span class="method-en">${esc(s.skills)}</span><h3>${esc(s.name)}</h3><p>${esc(s.text)}</p></li>`).join('')}</ol>
 </section>
 <section id="about" class="section shell about" aria-labelledby="about-heading">
-<div><p class="eyebrow"><span class="section-number">05</span> / ABOUT ME</p><h2 id="about-heading">设计出身。<br><span>用 AI 创造。</span></h2><p class="about-name">${esc(p.name)} <span>·</span> ${esc(p.alias)}</p></div>
+<div><p class="eyebrow"><span class="section-number">05</span> / ABOUT ME</p><h2 id="about-heading">设计出身，<br><span>用 AI 创造。</span></h2><p class="about-name">${esc(p.name)} <span>·</span> ${esc(p.alias)}</p></div>
 <div class="about-body">${p.about.map(t => `<p>${esc(t)}</p>`).join('')}<div class="contacts">${p.contacts.map(c=>`<a href="${esc(c.url)}">${esc(c.label)} ${arrow}</a>`).join('')}</div></div>
 </section>
 </main>

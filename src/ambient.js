@@ -1,4 +1,4 @@
-// Ambient canvas: decorative only, no pointer capture, tracking or network calls.
+// Original warm pixel-field: continuous moving light, enhanced by mouse proximity.
 (() => {
   const canvas = document.getElementById('ambient');
   if (!canvas) return;
@@ -6,80 +6,68 @@
   if (!ctx) return;
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
   const precise = window.matchMedia('(pointer: fine)');
-  let width = 1, height = 1, scale = 1, frame = 0, last = 0, particles = [];
-  let x = 0, y = 0, tx = 0, ty = 0, strength = 0, targetStrength = 0;
-  const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
-
-  function resize() {
-    scale = Math.min(window.devicePixelRatio || 1, 1.5);
-    width = Math.max(1, window.innerWidth);
-    height = Math.max(1, window.innerHeight);
-    canvas.width = Math.round(width * scale);
-    canvas.height = Math.round(height * scale);
-    ctx.setTransform(scale, 0, 0, scale, 0, 0);
-    x = tx = width * .73; y = ty = height * .26;
-    const num = width < 640 ? 22 : 48;
-    // Deterministic distribution avoids distracting, uneven clusters across resizes.
-    particles = Array.from({length: num}, (_, i) => ({
-      x: ((i * .61803398875 + .07) % 1) * width,
-      y: ((i * .41421356237 + .22) % 1) * height,
-      phase: i * 1.618, size: i % 7 === 0 ? 1.3 : .7
-    }));
-    paint(0);
+  let width=1,height=1,frame=0,last=0,cells=[],elapsed=0;
+  let x=0,y=0,tx=0,ty=0,strength=0,targetStrength=0;
+  const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+  function resize(){
+    const scale=Math.min(window.devicePixelRatio||1,1.5);
+    width=Math.max(1,canvas.clientWidth||window.innerWidth);
+    height=Math.max(1,canvas.clientHeight||window.innerHeight);
+    canvas.width=Math.round(width*scale);canvas.height=Math.round(height*scale);
+    ctx.setTransform(scale,0,0,scale,0,0);
+    const step=width<640?10:13, row=step*1.65;
+    cells=[];
+    for(let j=0;j<height/row;j++)for(let i=0;i<width/step;i++){
+      const px=i*step+step*.12,py=j*row+row*.14;
+      cells.push({px,py,u:px/width,v:py/height,w:step*.54,h:row*.68,phase:((i*37+j*19)%101)/101});
+    }
+    x=tx=width*.5;y=ty=height*.4;paint(elapsed);
   }
-  function glow(cx, cy, radius, color, alpha) {
-    const g = ctx.createRadialGradient(cx, cy, 0, cx, cy, radius);
-    g.addColorStop(0, `rgba(${color},${alpha})`);
-    g.addColorStop(.55, `rgba(${color},${alpha * .26})`);
-    g.addColorStop(1, `rgba(${color},0)`);
-    ctx.fillStyle = g;
-    ctx.fillRect(cx - radius, cy - radius, radius * 2, radius * 2);
-  }
-  function paint(time) {
-    ctx.clearRect(0, 0, width, height);
-    const r = Math.max(180, Math.min(width * .45, 550));
-    glow(width * .78, height * .2, r, '93,143,188', .11);
-    if (strength > .005) glow(x, y, r, '94,208,185', strength * .14);
-    for (const p of particles) {
-      const px = p.x + Math.sin(time * .00013 + p.phase) * 14;
-      const py = p.y + Math.cos(time * .0001 + p.phase) * 10;
-      const near = Math.max(0, 1 - Math.hypot(px - x, py - y) / 145) * strength;
+  function paint(time){
+    ctx.clearRect(0,0,width,height);
+    const t=time*.00024,r=Math.max(85,Math.min(width*.22,300));
+    for(const p of cells){
+      const {u,v,px,py,w,h,phase}=p;
+      // Two curved wave fronts pass through a quiet field, not a single circular spotlight.
+      const wave=Math.sin(u*10-v*5+t*2+Math.sin(v*9-t)*1.65);
+      const cross=Math.cos(v*12+u*4-t*1.4);
+      const crest=Math.pow(Math.max(0,(wave+cross)*.5),3);
+      const drift=Math.pow(Math.max(0,Math.sin(u*5+v*6+t*.84)),4)*.16;
+      const fade=Math.pow(Math.max(0,1-v),.6);
+      const near=Math.max(0,1-Math.hypot(px-x,py-y)/r)**2*strength;
+      const a=clamp((.045+crest*.40+drift+phase*.045+near*.65)*fade,0,.78);
+      const hue=17+Math.round(crest*13+near*8);
+      ctx.fillStyle='hsla('+hue+', '+Math.round(40+near*23)+'%, '+Math.round(42+crest*25+near*15)+'%, '+a.toFixed(3)+')';
       ctx.beginPath();
-      ctx.arc(px, py, p.size + near * 1.4, 0, Math.PI * 2);
-      ctx.fillStyle = `rgba(190,221,233,${.095 + near * .42})`;
+      ctx.roundRect(px,py,w,h,Math.min(2.5,w/2));
       ctx.fill();
-      if (near > .25) {
-        ctx.beginPath(); ctx.moveTo(px, py); ctx.lineTo(x, y);
-        ctx.strokeStyle = `rgba(150,236,213,${(near - .25) * .14})`;
-        ctx.lineWidth = .6; ctx.stroke();
-      }
     }
   }
-  function tick(time) {
-    frame = 0;
-    if (document.hidden || reduced.matches) return;
-    if (time - last >= 30) {
-      x += (tx - x) * .12; y += (ty - y) * .12;
-      strength += (targetStrength - strength) * .08;
-      paint(time); last = time;
+  function tick(time){
+    frame=0;
+    if(document.hidden||reduced.matches)return;
+    if(time-last>=40){
+      elapsed+=Math.min(time-last,80);last=time;
+      x+=(tx-x)*.17;y+=(ty-y)*.17;strength+=(targetStrength-strength)*.13;
+      paint(elapsed);
     }
-    frame = requestAnimationFrame(tick);
+    frame=requestAnimationFrame(tick);
   }
-  function refresh() {
-    if (frame) cancelAnimationFrame(frame);
-    frame = 0;
-    if (reduced.matches || document.hidden) { strength = targetStrength = 0; paint(0); }
-    else frame = requestAnimationFrame(tick);
+  function refresh(){
+    if(frame)cancelAnimationFrame(frame);frame=0;
+    if(document.hidden||reduced.matches){strength=targetStrength=0;paint(0);}
+    else{last=0;frame=requestAnimationFrame(tick);}
   }
-  window.addEventListener('pointermove', e => {
-    if (reduced.matches || !precise.matches || e.pointerType === 'touch') return;
-    tx = clamp(e.clientX,0,width); ty = clamp(e.clientY,0,height); targetStrength = 1;
-  }, { passive: true });
-  document.documentElement.addEventListener('pointerleave', () => { targetStrength = 0; });
-  window.addEventListener('blur', () => { targetStrength = 0; });
-  window.addEventListener('resize', resize, { passive: true });
-  document.addEventListener('visibilitychange', refresh);
-  reduced.addEventListener?.('change', refresh);
-  resize();
-  refresh();
+  window.addEventListener('pointermove',e=>{
+    if(reduced.matches||!precise.matches||e.pointerType==='touch')return;
+    const rect=canvas.getBoundingClientRect();
+    if(e.clientY<rect.top||e.clientY>rect.bottom){targetStrength=0;return;}
+    tx=clamp(e.clientX-rect.left,0,width);ty=clamp(e.clientY-rect.top,0,height);targetStrength=1;
+  },{passive:true});
+  document.documentElement.addEventListener('pointerleave',()=>{targetStrength=0;});
+  window.addEventListener('blur',()=>{targetStrength=0;});
+  window.addEventListener('resize',resize,{passive:true});
+  document.addEventListener('visibilitychange',refresh);
+  reduced.addEventListener?.('change',refresh);
+  resize();refresh();
 })();
