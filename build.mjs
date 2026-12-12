@@ -29,7 +29,55 @@ const glyphs = {
   bazi: '<circle cx="96" cy="84" r="57"/><circle class="faint" cx="96" cy="84" r="38"/><path class="faint" d="M96 15v138M27 84h138M47 35l98 98M47 133l98-98"/><rect x="77" y="65" width="38" height="38" rx="8" transform="rotate(45 96 84)"/><path class="accent" d="M96 27A57 57 0 0 1 153 84"/><circle class="spark" cx="153" cy="84" r="3"/>',
   loop: '<path d="M96 27a57 57 0 1 1-54 38" stroke-linecap="round"/><path class="accent" d="m33 66 9-12 11 12M96 27l-9-10M96 27l-10 9"/><circle class="faint" cx="96" cy="84" r="30"/><path d="M96 54v60M66 84h60"/><circle class="spark" cx="96" cy="54" r="3"/>'
 };
-const art = w => `<div class="project-art art--${esc(w.visual ?? 'read')}" aria-hidden="true"><span class="art-grid"></span><svg viewBox="0 0 192 168" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round">${glyphs[w.visual] ?? ''}</svg><span class="art-marker">+    +    +</span></div>`;
+// Each moving signal follows the exact geometry of the existing illustration.
+const signalRoutes = {
+  read: [
+    ['M43 36c19-10 38-6 53 5v82c-15-11-34-15-53-5Z',6.8,-.8],
+    ['M96 41c16-11 35-15 54-5v82c-19-10-38-6-54 5Z',7.5,-3.6],
+    ['M53 72c13-5 24-3 33 2',2.8,-.9]
+  ],
+  time: [
+    ['M54 30H136A17 17 0 0 1 153 47V119A17 17 0 0 1 136 136H54A17 17 0 0 1 37 119V47A17 17 0 0 1 54 30Z',8.2,-1.1],
+    ['M60 78H130',2.8,-.4],
+    ['M60 96H130',3.1,-1.7],
+    ['M60 114H130',3.4,-2.5]
+  ],
+  measure: [
+    ['M96 22 153 55 153 118 96 151 39 118 39 55Z',8,-1],
+    ['M39 55 96 87 153 55',4,-2],
+    ['M96 22V151',4.8,-.9]
+  ],
+  food: [
+    ['M96 32A52 52 0 1 1 96 136A52 52 0 1 1 96 32Z',7.6,-1.6],
+    ['M96 60A24 24 0 1 1 96 108A24 24 0 1 1 96 60Z',4.8,-2.5],
+    ['M34 53V29h24',3.4,-1.1]
+  ],
+  bazi: [
+    ['M96 27A57 57 0 1 1 96 141A57 57 0 1 1 96 27Z',7.4,-.8],
+    ['M96 46A38 38 0 1 0 96 122A38 38 0 1 0 96 46Z',6.2,-2.3],
+    ['M96 15V153',4.2,-1.8]
+  ],
+  loop: [
+    ['M96 27a57 57 0 1 1-54 38',6.5,-.7],
+    ['M96 54V114',3.3,-1.2],
+    ['M66 84H126',3.8,-2.4]
+  ]
+};
+const routeSignal = ([d,seconds,delay]) => `<g class="icon-signal">
+  <path class="icon-trail" d="${d}" pathLength="100" stroke-dasharray="9 91" stroke-dashoffset="9" opacity="0">
+  <animate attributeName="stroke-dashoffset" from="9" to="-91" dur="${seconds}s" begin="${delay}s" repeatCount="indefinite"/>
+  <animate attributeName="opacity" values="0;.85;.85;0" keyTimes="0;.08;.9;1" dur="${seconds}s" begin="${delay}s" repeatCount="indefinite"/>
+  </path>
+  <g class="icon-packet" opacity="0">
+    <circle class="icon-packet-halo" r="6.6"/><circle class="icon-packet-core" r="2.7"/>
+    <animateMotion path="${d}" dur="${seconds}s" begin="${delay}s" calcMode="paced" repeatCount="indefinite"/>
+    <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.08;.9;1" dur="${seconds}s" begin="${delay}s" repeatCount="indefinite"/>
+  </g>
+</g>`;
+const art = w => {
+  const visual = w.visual ?? 'read';
+  return `<div class="project-art art--${esc(visual)}" aria-hidden="true"><span class="art-grid"></span><svg class="project-symbol" viewBox="0 0 192 168" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><g class="icon-motion"><g class="icon-lines">${glyphs[visual] ?? ''}</g><g class="icon-signals">${(signalRoutes[visual]??[]).map(routeSignal).join('')}</g></g></svg><span class="art-marker">+    +    +</span></div>`;
+};
 const card = (w, i) => `<article class="project project--feature">
   <div class="project-top"><span class="project-index">0${i + 1} / PRODUCT</span>${status(w)}</div>
   <div class="feature-body"><div class="feature-copy"><h3>${esc(w.name)}</h3><p class="project-subtitle">${esc(w.subtitle)}</p><p class="project-desc">${esc(w.what)}</p></div>${art(w)}</div>

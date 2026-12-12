@@ -95,3 +95,13 @@ assert(html.includes('class="hero-copper"')&&html.includes('<picture class="copp
 assert(css.includes('#ambient.matrix-ready ~ .hero-copper{display:none}')&&css.includes('.hero-copper{z-index:0'));
 assert(script.indexOf("canvas.classList?.add('matrix-ready')")>script.lastIndexOf('resize();refresh();'));
 console.log('PASS: no-script copper image fallback, positive layer order, full canvas revealed only after first paint');
+const animatedIcons=[...html.matchAll(/<svg class="project-symbol"[\s\S]*?<\/svg>/g)].map(m=>m[0]);
+assert.equal(animatedIcons.length,6,'all six illustrated projects retain icons');
+for(const icon of animatedIcons){
+  const trails=[...icon.matchAll(/class="icon-trail" d="([^"]+)"/g)].map(m=>m[1]);
+  const motion=[...icon.matchAll(/<animateMotion path="([^"]+)"/g)].map(m=>m[1]);
+  assert(trails.length>=3);assert.deepEqual(trails,motion,'light and trail follow same path');
+  assert(icon.includes('class="icon-lines"')&&icon.includes('repeatCount="indefinite"'));
+}
+assert(css.includes('@keyframes icon-breathe')&&css.includes('@keyframes line-breathe')&&css.includes('.project-symbol .icon-signals{display:none}'));
+console.log('PASS: six illustrated projects, 19 native path-following signals and aligned luminous trails, breathing lines, reduced-motion fallback');

@@ -77,3 +77,18 @@
 .hero-end{z-index:3}
 @media(max-width:760px){.hero::before{background:radial-gradient(ellipse at 50% 44%,#181614a8 0%,#18161460 24%,#18161408 65%,transparent 100%),linear-gradient(180deg,#1716150a 0%,transparent 64%,#17161585 87%,#171615 100%)}}
 @media(prefers-reduced-motion: reduce){.copper-frame--b{animation:none;opacity:0}}
+
+/* Native SVG packets and luminous trailing strokes stay aligned to each original glyph. */
+.project-symbol .icon-motion{transform-box:fill-box;transform-origin:center;animation:icon-breathe 6s ease-in-out infinite}
+.project-symbol .icon-lines{animation:line-breathe 5.4s ease-in-out infinite}
+.project-symbol .icon-lines .accent{animation:accent-breathe 3.7s ease-in-out infinite}
+.project-symbol .icon-lines .spark{animation:spark-breathe 3.4s ease-in-out infinite}
+.project-symbol .icon-trail{fill:none;stroke:#ffc092;stroke-width:2.5;stroke-linecap:round;filter:drop-shadow(0 0 3px #eaa375)}
+.project-symbol .icon-packet-halo{fill:#f2ad7e;fill-opacity:.25;stroke:none}
+.project-symbol .icon-packet-core{fill:#ffe2c3;stroke:none;filter:drop-shadow(0 0 3px #f1a46b)}
+.art--time .icon-motion{animation-delay:-.8s}.art--measure .icon-motion{animation-delay:-1.7s}.art--food .icon-motion{animation-delay:-2.4s}.art--bazi .icon-motion{animation-delay:-3s}.art--loop .icon-motion{animation-delay:-4.1s}
+@keyframes icon-breathe{0%,100%{transform:scale(1)}50%{transform:scale(1.018)}}
+@keyframes line-breathe{0%,100%{opacity:.82}50%{opacity:1}}
+@keyframes accent-breathe{0%,100%{stroke-opacity:.72}50%{stroke-opacity:1}}
+@keyframes spark-breathe{0%,100%{opacity:.55}50%{opacity:1}}
+@media(prefers-reduced-motion: reduce){.project-symbol .icon-signals{display:none}.project-symbol .icon-motion,.project-symbol .icon-lines,.project-symbol .icon-lines .accent,.project-symbol .icon-lines .spark{animation:none;opacity:1}}
