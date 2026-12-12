@@ -30,7 +30,7 @@
       }
     ]
   },
-  "dataAsOf": "2026 年 10 月",
+  "dataAsOf": "2026 年 12 月",
   "works": [
     {
       "size": "lead",
@@ -93,7 +93,7 @@
       "name": "Tiko.day",
       "subtitle": "AI 日程助手",
       "status": "live",
-      "what": "建在 Google 日历和任务之上的日程助手。一句话录入，AI 只提议，写入都要你确认。",
+      "what": "融合日程、任务、项目与笔记的 AI 助手。通过自然语言录入与管理事项，支持 Google 日历、Google Tasks 同步，AI 写入由用户确认。",
       "facts": [
         {
           "label": "从建仓库到上线",
@@ -116,19 +116,45 @@
       ]
     },
     {
+      "size": "normal",
+      "name": "Foodoot",
+      "subtitle": "AI 菜品摄影",
+      "status": "dev",
+      "what": "将餐厅随手拍的菜品转化为专业摄影素材，重点保留真实食材、餐具与菜品形态，并统一整套餐单的摄影风格。",
+      "links": [
+        {
+          "label": "foodoot.com",
+          "url": "https://foodoot.com"
+        }
+      ]
+    },
+    {
+      "size": "normal",
+      "name": "BaZiArc",
+      "subtitle": "八字排盘与解读工具",
+      "status": "dev",
+      "what": "以四柱排盘为基础的东方传统命理文化体验工具，规划结构化专题报告与 AI 辅助解读。",
+      "links": [
+        {
+          "label": "baziarc.com",
+          "url": "https://baziarc.com"
+        }
+      ]
+    },
+    {
       "size": "tool",
-      "name": "Tealun-Skills",
-      "subtitle": "开源技能包",
+      "name": "Tealun Dev PDCA",
+      "subtitle": "AI 开发闭环技能套件",
       "status": "open",
-      "what": "上面这些项目背后的工作方法，整理成五个 AI 技能。装进 Claude Code、Codex、Cursor 等工具，让 AI 少一点“我以为我做了”，多一点“我证明我做到了”。",
+      "what": "把规划、执行、检查和改进组织为 AI 开发闭环，五个核心技能分工协作，并提供代码讲解技能 Explainer。适用于 Claude Code、Codex、Cursor 等 AI 开发工具。",
       "code": [
-        "/plugin marketplace add tealun/Tealun-Skills",
-        "/plugin install tealun-skills@tealun-skills"
+        "/plugin marketplace add tealun/tealun-plugins",
+        "/plugin install dev-pdca@tealun"
       ],
       "links": [
         {
           "label": "在 GitHub 查看",
-          "url": "https://github.com/tealun/Tealun-Skills"
+          "url": "https://github.com/tealun/Tealun-Dev-PDCA"
         }
       ]
     },
@@ -147,17 +173,38 @@
     },
     {
       "size": "minor",
-      "name": "moread-content",
-      "subtitle": "英语学习数据仓库",
+      "name": "PDF3DREADER",
+      "subtitle": "3D PDF 阅读器",
       "status": "dev",
-      "what": "面向初高中学习者的英语内容资源库：19 个词库、73,542 词，CEFR、考试、词频三类词表，以 ECDICT 77 万词条为底座。",
-      "tech": "FastAPI、SQLite、JSON 词库",
+      "what": "把静态 PDF 产品目录做成 3D 翻页阅读，服务 B2B 工业品采购，后续接入搜索、标注、导出和 AI 问答。",
+      "tech": "React、Three.js、PDF.js",
       "links": [
         {
           "label": "在 GitHub 查看",
-          "url": "https://github.com/tealun/moread-content"
+          "url": "https://github.com/tealun/PDF3DREADER"
         }
       ]
+    },
+    {
+      "size": "minor",
+      "name": "萝卜逃了个逃",
+      "subtitle": "Carrot Run · 微信小游戏",
+      "status": "已归档",
+      "what": "一款横屏自动奔跑与躲避玩法的微信小游戏，围绕角色成长、变身与关卡挑战设计。开发过程中的方法沉淀为 Gamesmith。",
+      "links": [
+        {
+          "label": "在 GitHub 查看",
+          "url": "https://github.com/tealun/gamesmith"
+        }
+      ]
+    },
+    {
+      "size": "minor",
+      "name": "PropMaster",
+      "subtitle": "InDesign AI 插件",
+      "status": "dev",
+      "what": "为 InDesign 提供 AI 辅助排版与内容识别能力，可将选区里的矢量伪表识别、转换为可编辑的原生表格。",
+      "tech": "TypeScript、UXP"
     },
     {
       "size": "minor",
@@ -189,23 +236,146 @@
     },
     {
       "size": "minor",
-      "name": "PDF3DREADER",
-      "subtitle": "3D PDF 阅读器",
+      "name": "NovelStudio",
+      "subtitle": "AI 小说创作系统",
       "status": "dev",
-      "what": "把静态 PDF 产品目录做成 3D 翻页阅读，服务 B2B 工业品采购，后续接入搜索、标注、导出和 AI 问答。",
-      "tech": "React、Three.js、PDF.js",
+      "what": "面向长篇小说创作的 AI 工作流，组织世界观、人物、情节、章节与多轮审查，支持多种 AI 开发工具。"
+    },
+    {
+      "size": "minor",
+      "name": "TeleClient",
+      "subtitle": "Telegram 消息转发工具",
+      "status": "已开发",
+      "what": "支持群组消息监听、筛选、去重与转发，并扩展为多用户配置与消息转发系统。",
       "links": [
         {
           "label": "在 GitHub 查看",
-          "url": "https://github.com/tealun/PDF3DREADER"
+          "url": "https://github.com/tealun/TelegramGroupMessageForward"
         }
       ]
     },
     {
       "size": "minor",
-      "name": "一个小游戏",
+      "name": "moread-content",
+      "subtitle": "英语学习数据仓库",
       "status": "dev",
-      "what": "开发中的微信小游戏。写第一行代码之前，规划文档已经审了三轮。名字暂不公开。"
+      "what": "面向初高中学习者的英语内容资源库：19 个词库、73,542 词，CEFR、考试、词频三类词表，以 ECDICT 77 万词条为底座。",
+      "tech": "FastAPI、SQLite、JSON 词库",
+      "links": [
+        {
+          "label": "在 GitHub 查看",
+          "url": "https://github.com/tealun/moread-content"
+        }
+      ]
+    },
+    {
+      "size": "minor",
+      "name": "TradingBot / TradingUser",
+      "subtitle": "加密货币交易工具",
+      "status": "已开发",
+      "what": "结合交易机器人、用户管理、策略配置与 Telegram 交互的自动化交易工具。"
+    },
+    {
+      "size": "minor",
+      "name": "5min-BTC-Polymarket",
+      "subtitle": "预测市场策略研究",
+      "status": "dev",
+      "what": "面向 BTC 五分钟预测市场的策略研究与自动化执行工具，包含模拟成交及风险控制能力。"
+    },
+    {
+      "size": "minor",
+      "name": "Tealun-devs",
+      "subtitle": "个人开发作品集",
+      "status": "live",
+      "what": "记录个人产品、开源工具和 AI 开发实践的作品集网站。",
+      "links": [
+        {
+          "label": "dev.tealun.com",
+          "url": "https://dev.tealun.com"
+        },
+        {
+          "label": "在 GitHub 查看",
+          "url": "https://github.com/tealun/Tealun-devs"
+        }
+      ]
+    },
+    {
+      "size": "minor",
+      "name": "Tchat",
+      "subtitle": "微信公众号管理系统",
+      "status": "已归档",
+      "what": "早期 PHP 项目，面向微信公众号提供智能回复、自定义菜单、活动和内容发布管理。",
+      "links": [
+        {
+          "label": "在 GitHub 查看",
+          "url": "https://github.com/tealun/Tchat"
+        }
+      ]
+    },
+    {
+      "size": "minor",
+      "name": "Labsmith",
+      "subtitle": "行业实训室开发技能",
+      "status": "open",
+      "what": "将三维精密测量实训室的开发经验抽象为可复用的 AI 技能，强调交互仿真、测量准确、教学正确与可验证性。",
+      "links": [
+        {
+          "label": "在 GitHub 查看",
+          "url": "https://github.com/tealun/labsmith"
+        }
+      ]
+    },
+    {
+      "size": "minor",
+      "name": "Gamesmith",
+      "subtitle": "小游戏开发技能",
+      "status": "open",
+      "what": "面向独立开发者的阶段化小游戏开发技能，覆盖立项、玩法原型、工程架构、关卡、美术、真机调试及上线准备。",
+      "links": [
+        {
+          "label": "在 GitHub 查看",
+          "url": "https://github.com/tealun/gamesmith"
+        }
+      ]
+    },
+    {
+      "size": "minor",
+      "name": "Design-to-Dev",
+      "subtitle": "设计到开发原型技能",
+      "status": "open",
+      "what": "把设计稿、截图或产品想法转化为可交互原型、设计规范与开发交接文档。",
+      "links": [
+        {
+          "label": "在 GitHub 查看",
+          "url": "https://github.com/tealun/design-to-dev"
+        }
+      ]
+    },
+    {
+      "size": "minor",
+      "name": "Document Illustrator",
+      "subtitle": "AI 文档配图技能",
+      "status": "open",
+      "what": "理解文档内容、归纳主题，并生成配套的图像与封面。",
+      "links": [
+        {
+          "label": "在 GitHub 查看",
+          "url": "https://github.com/tealun/Document-illustrator-skill"
+        }
+      ]
+    },
+    {
+      "size": "minor",
+      "name": "Manufacturing Tech Article",
+      "subtitle": "制造业技术写作技能",
+      "status": "open",
+      "what": "用于制造业 B 端技术文章的撰写和审核，提供文体骨架、素材检查、参数表达与质量审核标准。",
+      "links": [
+        {
+          "label": "在 GitHub 查看",
+          "url": "https://github.com/tealun/manufacturing-tech-article"
+        }
+      ]
     }
   ],
   "method": {
