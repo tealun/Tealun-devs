@@ -92,7 +92,7 @@
       const first=Math.pow(Math.max(0,wave),3.1);
       const second=Math.pow(Math.max(0,Math.cos(u*6.2-v*4.5+t*.67+Math.sin(v*5-t*.6))),4);
       const fade=clamp((1-v)*1.9,.10,1);
-      const base=.078+grain*.052+(.63*first+.27*second)*fade;
+      const base=.13+grain*.06+(.68*first+.30*second)*fade;
       const glow=clamp(base+dye[k]*.68,0,1);
       const idx=Math.round(glow*63),xx=x+(dx-tw)*.5,yy=y+(dy-th)*.5;
       // T silhouettes: full copper material with a thin polished upper edge.
@@ -133,4 +133,6 @@
   document.addEventListener('visibilitychange',refresh);
   reduced.addEventListener?.('change',refresh);
   resize();refresh();
+  // Reveal the canvas only after a successful first paint; static copper remains visible otherwise.
+  canvas.classList?.add('matrix-ready');
 })();

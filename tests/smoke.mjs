@@ -87,3 +87,11 @@ observerCallback([{isIntersecting:false}]);assert.equal(queue.size,0);
 observerCallback([{isIntersecting:true}]);assert.equal(queue.size,1);
 motion.matches=true;handlers.motion();assert.equal(queue.size,0);assert(flowSignals.every(s=>s.attrs.opacity===0));
 console.log('PASS: animated process graph, phase and output cycling, particle positioning, offscreen pause, reduced motion');
+for(const size of ['mobile','desktop'])for(const phase of ['a','b']){
+  const filename='copper-'+size+'-'+phase+'.png';
+  assert(html.includes('/'+filename));assert.equal(readFileSync('dist/'+filename).subarray(1,4).toString(),'PNG');
+}
+assert(html.includes('class="hero-copper"')&&html.includes('<picture class="copper-frame'));
+assert(css.includes('#ambient.matrix-ready ~ .hero-copper{display:none}')&&css.includes('.hero-copper{z-index:0'));
+assert(script.indexOf("canvas.classList?.add('matrix-ready')")>script.lastIndexOf('resize();refresh();'));
+console.log('PASS: no-script copper image fallback, positive layer order, full canvas revealed only after first paint');

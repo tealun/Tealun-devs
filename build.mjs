@@ -91,6 +91,10 @@ const html = `<!doctype html>
 <main id="top">
 <section class="hero" aria-labelledby="hero-title">
 <canvas id="ambient" aria-hidden="true"></canvas>
+<div class="hero-copper" aria-hidden="true">
+<picture class="copper-frame copper-frame--a"><source media="(max-width: 760px)" srcset="/copper-mobile-a.png"><img src="/copper-desktop-a.png" alt="" width="1440" height="844" fetchpriority="high"></picture>
+<picture class="copper-frame copper-frame--b"><source media="(max-width: 760px)" srcset="/copper-mobile-b.png"><img src="/copper-desktop-b.png" alt="" width="1440" height="844"></picture>
+</div>
 <div class="hero-inner shell">
 <div class="hero-content"><p class="eyebrow hero-eyebrow"><span class="signal-dot"></span>${esc(p.eyebrow)}</p>
 <h1 id="hero-title">${p.lead.map((l, i) => `<span class="${i === 1 ? 'hero-accent' : ''}">${esc(l)}</span>`).join('')}</h1>

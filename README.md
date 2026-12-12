@@ -6,6 +6,7 @@ Tealun 摆渡人的独立产品、工具与 AI 技能作品集。静态站点，
 - `build.mjs`：无依赖生成语义化 HTML；自动统计作品数，校验分组与链接。
 - `src/styles.css`：暖黑铜色视觉、分段产品叙事、响应式布局和键盘焦点样式。
 - `src/ambient.js`：T 形铜片矩阵、速度场传输与扩散的动态光阵、指针拖尾；触屏不追踪指针、遵循减少动态效果、后台停止动画。无第三方资源、无数据采集。
+- `src/copper-*.png`：本地铜片基底帧，无 JavaScript 时仍显示，并可使用 CSS 渐变切换；生成脚本为 scripts/make-copper-fallback.py。
 - `src/flow.js`：原创 PDCA 信号流程图，输入、阶段、输出与反馈路径，离屏和减少动态效果时自动停止。
 - `src/_headers`：Cloudflare 安全响应头，仅允许同源脚本与样式。
 

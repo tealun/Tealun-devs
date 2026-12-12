@@ -60,3 +60,20 @@
 @media(max-width:760px){.method-layout{grid-template-columns:1fr;gap:12px;margin-bottom:25px}.method-intro .section-intro{margin-bottom:12px}.flow-figure{margin-inline:-7px}.flow-node text{font-size:19px}.flow-label{font-size:14px}.flow-stage text{font-size:12px}.flow-core-label{font-size:16px}.flow-figure figcaption{font-size:10px}.nav nav{gap:10px;font-size:11px}}
 @media(max-width:360px){.nav nav{gap:7px;font-size:10px}}
 @media(prefers-reduced-motion: reduce){.flow-signals{display:none}}
+
+/* Progressive enhancement: copper plates must remain visible even with scripts disabled. */
+.hero{isolation:isolate;position:relative}
+.hero-copper,#ambient{position:absolute;inset:0;width:100%;height:100%;pointer-events: none}
+.hero-copper{z-index:0;overflow:hidden}
+.copper-frame,.copper-frame img{position:absolute;inset:0;width:100%;height:100%;display:block}
+.copper-frame img{object-fit:cover}
+.copper-frame--b{opacity:0;animation:copper-ambient 9s ease-in-out infinite alternate}
+@keyframes copper-ambient{0%,12%{opacity:0}88%,100%{opacity:1}}
+#ambient{z-index:1;opacity:0}
+#ambient.matrix-ready{opacity:1}
+#ambient.matrix-ready ~ .hero-copper{display:none}
+.hero::before{z-index:2;background:radial-gradient(ellipse at 50% 44%,#181614a8 0%,#18161460 24%,#18161408 67%,transparent 100%),linear-gradient(180deg,#1716150a 0%,transparent 62%,#1716159a 86%,#171615 100%)}
+.hero-inner{position:relative;z-index:3}
+.hero-end{z-index:3}
+@media(max-width:760px){.hero::before{background:radial-gradient(ellipse at 50% 44%,#181614a8 0%,#18161460 24%,#18161408 65%,transparent 100%),linear-gradient(180deg,#1716150a 0%,transparent 64%,#17161585 87%,#171615 100%)}}
+@media(prefers-reduced-motion: reduce){.copper-frame--b{animation:none;opacity:0}}
