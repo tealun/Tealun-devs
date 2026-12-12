@@ -14,26 +14,40 @@
   const mix=(a,b,t)=>a+(b-a)*t;
   // Quantised copper tones keep draw cost low and make the metal highlights distinct.
   const stops=[[0,[43,34,29]],[.22,[71,43,31]],[.42,[132,70,43]],[.62,[203,118,68]],[.83,[236,171,115]],[1,[255,226,192]]];
-  const colors=Array.from({length:64},(_,i)=>{
+  const palette=stops=>Array.from({length:64},(_,i)=>{
     const t=i/63;let k=1;while(k<stops.length-1&&t>stops[k][0])k++;
     const [a,c]=stops[k-1],[b,d]=stops[k], f=(t-a)/(b-a);
     return 'rgb('+c.map((n,j)=>Math.round(mix(n,d[j],f))).join(',')+')';
   });
+  const dark=palette(stops);
+  const light=palette([[0,[245,237,228]],[.25,[233,214,194]],[.55,[209,147,103]],[.8,[185,92,46]],[1,[124,55,25]]]);
+  const theme=document.getElementById('theme');
+  // Two rows interlock: the upper and lower caps are offset by half a
+  // pitch. The two stems share the middle band and face each other.
+  function tile(i,j){
+    const down=j%2===0, sx=dx/2, sy=dy*2/3;
+    const offset=Math.floor(j/2)%2;
+    const x=(i-1)*dx+(down?offset:1-offset)*sx;
+    const y=(j-j%2)*dy, gap=.105*Math.min(sx,sy);
+    const bar=[x+gap,y+(down?0:2*sy)+gap,dx-2*gap,sy-2*gap];
+    const stem=[x+sx/2+gap,y+sy+(down?-gap:gap),sx-2*gap,sy];
+    return {bar,stem};
+  }
   function resize(){
     const scale=Math.min(window.devicePixelRatio||1,1.5);
     width=Math.max(1,canvas.clientWidth||window.innerWidth);
     height=Math.max(1,canvas.clientHeight||window.innerHeight);
     canvas.width=Math.round(width*scale);canvas.height=Math.round(height*scale);
     ctx.setTransform(scale,0,0,scale,0,0);
-    const pitch=width<640?9:Math.max(12,width/120);
-    cols=Math.ceil(width/pitch);rows=Math.ceil(height/(pitch*1.31));
-    dx=width/cols;dy=height/rows;
+    const pitch=width<640?16:Math.max(19,width/90);
+    cols=Math.ceil(width/pitch)+2;rows=2*Math.ceil(height/(1.92*pitch));
+    dx=width/(cols-2);dy=height/rows;
     const n=cols*rows;
     dye=new Float32Array(n);nextDye=new Float32Array(n);
     vx=new Float32Array(n);vy=new Float32Array(n);nextX=new Float32Array(n);nextY=new Float32Array(n);
     cells=Array.from({length:n},(_,i)=>({
-      x:(i%cols)*dx,y:Math.floor(i/cols)*dy,
-      u:(i%cols+.5)/cols,v:(Math.floor(i/cols)+.5)/rows,
+      ...tile(i%cols,Math.floor(i/cols)),
+      u:(i%cols-.5)/(cols-2),v:(Math.floor(i/cols)+.5)/rows,
       grain:((i*137+Math.floor(i/cols)*31)%103)/103
     }));
     cursor=previous=null;strokes=[];active=false;paint();
@@ -60,12 +74,12 @@
   function update(){
     // Paint every segment, not just the current cursor spot; fast swipes leave a continuous wake.
     for(const s of strokes){
-      const x0=s.a.x/dx,y0=s.a.y/dy,x1=s.b.x/dx,y1=s.b.y/dy;
+      const x0=s.a.x/dx+1,y0=s.a.y/dy,x1=s.b.x/dx+1,y1=s.b.y/dy;
       const ux=x1-x0,uy=y1-y0,len=Math.hypot(ux,uy),n=Math.min(18,Math.max(1,Math.ceil(len/2.2)));
       for(let j=1;j<=n;j++)inject(mix(x0,x1,j/n),mix(y0,y1,j/n),clamp(ux,-9,9),clamp(uy,-9,9),.65);
     }
     strokes=[];
-    if(active&&cursor)inject(cursor.x/dx,cursor.y/dy,0,0,.14);
+    if(active&&cursor)inject(cursor.x/dx+1,cursor.y/dy,0,0,.14);
     // Curl-like background currents advect the injected light and momentum.
     const t=time*.00048;
     for(let j=0;j<rows;j++)for(let i=0;i<cols;i++){
@@ -83,39 +97,34 @@
   function paint(){
     ctx.clearRect(0,0,width,height);
     const t=time*.00032;
-    const tw=dx*.80,th=dy*.82,bar=th*.30,stem=tw*.41;
+    const colors=theme?.checked?light:dark;
     for(let k=0;k<cells.length;k++){
-      const {x,y,u,v,grain}=cells[k];
+      const {bar,stem,u,v,grain}=cells[k];
       // Long, warped ribbons of light move diagonally through the entire copper surface.
       const q=u*4.7+v*3.5+1.1*Math.sin(v*6.1+t*.95)+.45*Math.cos(u*9-v*7+t*.63);
       const wave=Math.sin(q+t*.82);
       const first=Math.pow(Math.max(0,wave),3.1);
       const second=Math.pow(Math.max(0,Math.cos(u*6.2-v*4.5+t*.67+Math.sin(v*5-t*.6))),4);
       const fade=clamp((1-v)*1.9,.10,1);
-      const base=.13+grain*.06+(.68*first+.30*second)*fade;
+      const base=.085+grain*.095+(.54*first+.28*second)*fade;
       const glow=clamp(base+dye[k]*.68,0,1);
-      const idx=Math.round(glow*63),xx=x+(dx-tw)*.5,yy=y+(dy-th)*.5;
-      // T silhouettes: full copper material with a thin polished upper edge.
-      ctx.fillStyle=colors[Math.max(0,idx-5)];
-      ctx.fillRect(xx,yy,tw,bar);ctx.fillRect(xx+(tw-stem)*.5,yy+bar,stem,th-bar);
+      const idx=Math.round(glow*63);
       ctx.fillStyle=colors[idx];
-      ctx.fillRect(xx+.35,yy+.4,Math.max(1,tw-.7),Math.max(1,bar-.65));
-      ctx.fillRect(xx+(tw-stem)*.5+.35,yy+bar,Math.max(1,stem-.7),Math.max(1,th-bar-.55));
-      if(idx>18){
-        ctx.fillStyle=colors[Math.min(63,idx+8)];
-        ctx.fillRect(xx+.3,yy+.25,Math.max(1,tw-.6),.8);
-      }
+      ctx.fillRect(...bar);ctx.fillRect(...stem);
+      ctx.fillStyle=colors[clamp(idx+(theme?.checked?-6:6),0,63)];
+      ctx.fillRect(bar[0],bar[1],bar[2],.7);
     }
   }
+  let inView=true;
   function tick(ts){
-    frame=0;if(document.hidden||reduced.matches)return;
+    frame=0;if(!inView||document.hidden||reduced.matches)return;
     if(ts-last>=33){time+=Math.min(ts-last,66);last=ts;update();paint();}
     frame=requestAnimationFrame(tick);
   }
   function refresh(){
     if(frame)cancelAnimationFrame(frame);frame=0;
     active=false;previous=null;strokes=[];
-    if(document.hidden||reduced.matches){dye.fill(0);vx.fill(0);vy.fill(0);paint();}
+    if(!inView||document.hidden||reduced.matches){dye.fill(0);vx.fill(0);vy.fill(0);paint();}
     else{last=0;frame=requestAnimationFrame(tick);}
   }
   window.addEventListener('pointermove',e=>{
@@ -132,7 +141,13 @@
   window.addEventListener('resize',resize,{passive:true});
   document.addEventListener('visibilitychange',refresh);
   reduced.addEventListener?.('change',refresh);
+  theme?.addEventListener?.("change",paint);
   resize();refresh();
+  if(typeof IntersectionObserver==='function'){
+    new IntersectionObserver(([entry])=>{
+      if(inView!==entry.isIntersecting){inView=entry.isIntersecting;refresh();}
+    }).observe(canvas);
+  }
   // Reveal the canvas only after a successful first paint; static copper remains visible otherwise.
   canvas.classList?.add('matrix-ready');
 })();

@@ -86,26 +86,49 @@ const card = (w, i) => `<article class="project project--feature">
 const small = w => `<article class="project project--compact"><div class="compact-top">${status(w)}</div><h3>${esc(w.name)}</h3>${w.subtitle ? `<p class="project-subtitle">${esc(w.subtitle)}</p>` : ''}<p class="project-desc">${esc(w.what)}</p>${links(w)}</article>`;
 const flagship = w => `<article class="skill-feature"><div class="skill-copy"><div class="project-top"><span class="project-index">THE METHOD / OPEN SOURCE</span>${status(w)}</div><h3>${esc(w.name)}</h3><p class="project-subtitle">${esc(w.subtitle)}</p><p class="project-desc">${esc(w.what)}</p><pre><code>${(w.code ?? []).map(esc).join('\n')}</code></pre>${links(w)}</div>${art(w)}</article>`;
 const sectionHead = (index, title, sub, count) => `<header class="section-head"><div><p class="eyebrow"><span class="section-number">${index}</span> / ${esc(sub)}</p><h2>${esc(title)}</h2></div><span class="section-count">${String(count).padStart(2,'0')} 项</span></header>`;
+// All signal movement lives inside the SVG, including in script-free HTML viewers.
 const flowGraph = () => {
-  const inputs = ['灵感','需求','反馈'];
-  const outputs = ['产品','工具','AI 技能'];
-  const rows = [72,167,262];
-  const inputPaths=rows.map((y,i)=>`<path id="in-${i}" class="flow-wire" d="M128 ${y+26} C170 ${y+26} 164 193 218 193"/>`).join('');
-  const outputPaths=rows.map((y,i)=>`<path id="out-${i}" class="flow-wire flow-out" data-route="${i}" d="M402 193 C448 193 450 ${y+26} 492 ${y+26}"/>`).join('');
-  const nodes=(names,x,side)=>names.map((label,i)=>`<g class="flow-node flow-${side}" data-route="${i}" transform="translate(${x} ${rows[i]})"><rect width="112" height="52" rx="10"/><circle cx="17" cy="26" r="3.5" class="flow-indicator"/><text x="60" y="32" text-anchor="middle">${esc(label)}</text></g>`).join('');
+  const sources = [
+    ['设计','M4 4l12 3 4 9-5 5-9-4ZM4 4l8 8M15 21l6-6M14 12a2 2 0 1 1-4 0 2 2 0 0 1 4 0Z'],
+    ['摄影','M3 7h4l2-3h6l2 3h4v13H3ZM16 13a4 4 0 1 1-8 0 4 4 0 0 1 8 0Z'],
+    ['写作','M4 20l1-5L16 4l4 4L9 19ZM13 7l4 4M12 20h9'],
+    ['开发','M7 6l-5 6 5 6M17 6l5 6-5 6M14 3l-4 18']
+  ];
+  const branches = ['产品','工具','AI 技能'];
+  const packets = (d,count,dur,shift) => Array.from({length:count},(_,i)=>{
+    const begin = -((i*.28+shift)%dur).toFixed(2);
+    return `<g class="pulse" opacity="0"><circle r="8" fill-opacity=".14"/><circle r="4.4"/>
+      <animateMotion path="${d}" dur="${dur}s" begin="${begin}s" repeatCount="indefinite" calcMode="paced"/>
+      <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.07;.93;1" dur="${dur}s" begin="${begin}s" repeatCount="indefinite"/></g>`;
+  }).join('');
+  const inputs=sources.map(([name,path],i)=>{
+    const y=44+74*i,d=`M119 ${y} C176 ${y} 160 155 219 155`;
+    return `<path class="wire" d="${d}"/>${packets(d,1,2.15+i*.19,i*.56+.2)}
+    <g transform="translate(9 ${y-25})"><rect class="terminal" width="110" height="50" rx="12"/>
+    <path d="${path}" transform="translate(13 13)" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" stroke="currentColor" fill="none"/>
+    <text x="71" y="32">${name}</text></g>`;
+  }).join('');
+  const outputs=branches.map((name,i)=>{
+    const y=69+i*86,d=`M401 155 C460 155 442 ${y} 494 ${y}`;
+    return `<g class="branch branch-${i}"><path class="wire idle" d="${d}"/>
+    <g transform="translate(494 ${y-25})"><rect class="terminal" rx="12" width="120" height="50"/>
+    <circle cx="18" cy="25" r="5" fill="currentColor" opacity=".35"/><text x="67" y="32">${name}</text></g>
+    <g class="route-on"><path class="live-wire" d="${d}"/>${packets(d,3,1.8,.33)}
+    <g transform="translate(494 ${y-25})"><rect class="terminal selected" rx="12" width="120" height="50"/>
+    <circle class="live-dot" cx="18" cy="25" r="5"/><text x="67" y="32">${name}</text></g>
+    <text x="310" y="184" class="route-readout">生成${name}</text></g></g>`;
+  }).join('');
+  const feedback='M554 267 C554 344 64 344 64 292';
   return `<figure class="flow-figure" aria-labelledby="flow-caption">
-  <svg id="creative-flow" class="creative-flow" data-phase="0" data-route="0" viewBox="0 0 620 390" role="img" aria-label="灵感、需求与反馈汇聚到 Tealun 与 AI，经过 Plan、Do、Check、Act 迭代，产出产品、工具与 AI 技能。">
-  <defs><radialGradient id="flow-halo"><stop stop-color="#c47a44" stop-opacity=".25"/><stop offset="1" stop-color="#c47a44" stop-opacity="0"/></radialGradient></defs>
-  <ellipse cx="310" cy="190" rx="185" ry="154" fill="url(#flow-halo)"/>
-  <text class="flow-label" x="16" y="48">INPUT</text><text class="flow-label" x="492" y="48">OUTPUT</text>
-  ${inputPaths}${outputPaths}
-  <path id="feedback-wire" class="flow-wire flow-feedback" d="M548 314 C548 374 72 374 72 314"/>
-  <text class="flow-label flow-return" x="310" y="367" text-anchor="middle">CONTINUOUS ITERATION</text>
-  ${nodes(inputs,16,'input')}${nodes(outputs,492,'output')}
-  <g class="flow-core"><rect x="218" y="137" width="184" height="112" rx="15"/><text x="310" y="178" text-anchor="middle" class="flow-brand">Tealun × AI</text><text x="310" y="204" text-anchor="middle" class="flow-core-label">开发工作流</text><text id="flow-phase-label" x="310" y="228" text-anchor="middle" class="flow-phase">PLAN</text></g>
-  <g class="flow-stages">${site.method.steps.map((s,i)=>`<g class="flow-stage" data-phase="${i}" transform="translate(${213+i*49} 268)"><rect rx="5" width="46" height="26"/><text x="23" y="17" text-anchor="middle">${esc(s.skills)}</text></g>`).join('')}</g>
-  <g class="flow-signals" aria-hidden="true">${Array.from({length:11},(_,i)=>`<circle class="flow-signal" opacity="0" data-signal="${i}" r="${i===10?3:4}"/>`).join('')}</g>
-  </svg><figcaption id="flow-caption"><span class="flow-caption-dot"></span> 从真实需求出发，通过持续迭代，让想法变成可用的作品。</figcaption></figure>`;
+  <svg id="creative-flow" class="creative-flow" viewBox="0 0 624 346" role="img" aria-label="设计、摄影、写作与开发经验汇入 Tealun × AI，形成产品、工具与 AI 技能。">
+  <defs><radialGradient id="flow-halo"><stop stop-color="#e07c38" stop-opacity=".23"/><stop offset="1" stop-color="#e07c38" stop-opacity="0"/></radialGradient></defs>
+  <ellipse cx="310" cy="155" rx="182" ry="151" fill="url(#flow-halo)"/>
+  <path id="feedback-wire" class="wire idle" d="${feedback}"/>${packets(feedback,1,5.6,1.9)}
+  ${inputs}
+  <rect class="terminal hub" x="219" y="103" width="182" height="104" rx="19"/>
+  <text x="310" y="147" class="flow-brand">Tealun × AI</text>
+  ${outputs}
+  </svg><figcaption id="flow-caption">设计、摄影、写作与开发经验，在一次次迭代中变成作品。</figcaption></figure>`;
 };
 const fullName = `${p.name} · ${p.alias}`;
 const html = `<!doctype html>
@@ -125,16 +148,23 @@ const html = `<!doctype html>
 <meta name="theme-color" content="#171615">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/styles.css">
-<script src="/ambient.js" defer></script>
+
 <script src="/flow.js" defer></script>
+<script src="/ambient.js" defer></script>
 </head>
 <body>
 
 <a class="skip" href="#works">跳到作品</a>
+<input class="theme-check" type="checkbox" id="theme" role="switch" aria-label="浅色模式" autocomplete="off">
+<div class="page">
 <header class="site-header"><div class="shell nav">
 <a class="wordmark" href="#top" aria-label="Tealun 首页"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none"><path d="M4 8h24M16 8v21" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/><circle cx="24" cy="20" r="2" fill="currentColor"/></svg></span><span>tealun<span class="brand-period"> / devs</span></span></a>
 <nav aria-label="主要导航"><a href="#method">方法</a><a href="#works">产品</a><a href="#tools">工具</a><a href="#skills">技能</a><a href="#about">关于</a></nav>
-<a class="header-link" href="https://github.com/tealun">GitHub ${arrow}</a>
+<div class="nav-end"><a class="header-link" href="https://github.com/tealun">GitHub ${arrow}</a>
+<label for="theme" class="theme-switch" title="切换明暗模式">
+<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7">
+<g class="sun"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></g>
+<path class="moon" d="M20 14.4A9 9 0 0 1 9.6 4 8.4 8.4 0 1 0 20 14.4Z"/></svg></label></div>
 </div></header>
 <main id="top">
 <section class="hero" aria-labelledby="hero-title">
@@ -187,6 +217,7 @@ ${skills.filter(w => w.featured).map(flagship).join('')}
 </section>
 </main>
 <footer class="footer shell"><span>© ${new Date().getFullYear()} Tealun</span><span>DESIGN / AI / PRODUCTS</span><a href="#top">返回顶部 ↑</a></footer>
+</div>
 </body>
 </html>`;
 
