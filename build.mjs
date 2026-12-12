@@ -38,6 +38,27 @@ const card = (w, i) => `<article class="project project--feature">
 const small = w => `<article class="project project--compact"><div class="compact-top">${status(w)}</div><h3>${esc(w.name)}</h3>${w.subtitle ? `<p class="project-subtitle">${esc(w.subtitle)}</p>` : ''}<p class="project-desc">${esc(w.what)}</p>${links(w)}</article>`;
 const flagship = w => `<article class="skill-feature"><div class="skill-copy"><div class="project-top"><span class="project-index">THE METHOD / OPEN SOURCE</span>${status(w)}</div><h3>${esc(w.name)}</h3><p class="project-subtitle">${esc(w.subtitle)}</p><p class="project-desc">${esc(w.what)}</p><pre><code>${(w.code ?? []).map(esc).join('\n')}</code></pre>${links(w)}</div>${art(w)}</article>`;
 const sectionHead = (index, title, sub, count) => `<header class="section-head"><div><p class="eyebrow"><span class="section-number">${index}</span> / ${esc(sub)}</p><h2>${esc(title)}</h2></div><span class="section-count">${String(count).padStart(2,'0')} 项</span></header>`;
+const flowGraph = () => {
+  const inputs = ['灵感','需求','反馈'];
+  const outputs = ['产品','工具','AI 技能'];
+  const rows = [72,167,262];
+  const inputPaths=rows.map((y,i)=>`<path id="in-${i}" class="flow-wire" d="M128 ${y+26} C170 ${y+26} 164 193 218 193"/>`).join('');
+  const outputPaths=rows.map((y,i)=>`<path id="out-${i}" class="flow-wire flow-out" data-route="${i}" d="M402 193 C448 193 450 ${y+26} 492 ${y+26}"/>`).join('');
+  const nodes=(names,x,side)=>names.map((label,i)=>`<g class="flow-node flow-${side}" data-route="${i}" transform="translate(${x} ${rows[i]})"><rect width="112" height="52" rx="10"/><circle cx="17" cy="26" r="3.5" class="flow-indicator"/><text x="60" y="32" text-anchor="middle">${esc(label)}</text></g>`).join('');
+  return `<figure class="flow-figure" aria-labelledby="flow-caption">
+  <svg id="creative-flow" class="creative-flow" data-phase="0" data-route="0" viewBox="0 0 620 390" role="img" aria-label="灵感、需求与反馈汇聚到 Tealun 与 AI，经过 Plan、Do、Check、Act 迭代，产出产品、工具与 AI 技能。">
+  <defs><radialGradient id="flow-halo"><stop stop-color="#c47a44" stop-opacity=".25"/><stop offset="1" stop-color="#c47a44" stop-opacity="0"/></radialGradient></defs>
+  <ellipse cx="310" cy="190" rx="185" ry="154" fill="url(#flow-halo)"/>
+  <text class="flow-label" x="16" y="48">INPUT</text><text class="flow-label" x="492" y="48">OUTPUT</text>
+  ${inputPaths}${outputPaths}
+  <path id="feedback-wire" class="flow-wire flow-feedback" d="M548 314 C548 374 72 374 72 314"/>
+  <text class="flow-label flow-return" x="310" y="367" text-anchor="middle">CONTINUOUS ITERATION</text>
+  ${nodes(inputs,16,'input')}${nodes(outputs,492,'output')}
+  <g class="flow-core"><rect x="218" y="137" width="184" height="112" rx="15"/><text x="310" y="178" text-anchor="middle" class="flow-brand">Tealun × AI</text><text x="310" y="204" text-anchor="middle" class="flow-core-label">开发工作流</text><text id="flow-phase-label" x="310" y="228" text-anchor="middle" class="flow-phase">PLAN</text></g>
+  <g class="flow-stages">${site.method.steps.map((s,i)=>`<g class="flow-stage" data-phase="${i}" transform="translate(${213+i*49} 268)"><rect rx="5" width="46" height="26"/><text x="23" y="17" text-anchor="middle">${esc(s.skills)}</text></g>`).join('')}</g>
+  <g class="flow-signals" aria-hidden="true">${Array.from({length:11},(_,i)=>`<circle class="flow-signal" opacity="0" data-signal="${i}" r="${i===10?3:4}"/>`).join('')}</g>
+  </svg><figcaption id="flow-caption"><span class="flow-caption-dot"></span> 从真实需求出发，通过持续迭代，让想法变成可用的作品。</figcaption></figure>`;
+};
 const fullName = `${p.name} · ${p.alias}`;
 const html = `<!doctype html>
 <html lang="zh-CN">
@@ -57,13 +78,14 @@ const html = `<!doctype html>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/styles.css">
 <script src="/ambient.js" defer></script>
+<script src="/flow.js" defer></script>
 </head>
 <body>
 
 <a class="skip" href="#works">跳到作品</a>
 <header class="site-header"><div class="shell nav">
 <a class="wordmark" href="#top" aria-label="Tealun 首页"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none"><path d="M4 8h24M16 8v21" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/><circle cx="24" cy="20" r="2" fill="currentColor"/></svg></span><span>tealun<span class="brand-period"> / devs</span></span></a>
-<nav aria-label="主要导航"><a href="#works">产品</a><a href="#tools">工具</a><a href="#skills">技能</a><a href="#about">关于</a></nav>
+<nav aria-label="主要导航"><a href="#method">方法</a><a href="#works">产品</a><a href="#tools">工具</a><a href="#skills">技能</a><a href="#about">关于</a></nav>
 <a class="header-link" href="https://github.com/tealun">GitHub ${arrow}</a>
 </div></header>
 <main id="top">
@@ -83,27 +105,29 @@ const html = `<!doctype html>
 </div>
 <div class="hero-end" aria-hidden="true"></div>
 </section>
+<section id="method" class="section shell method" aria-labelledby="method-heading">
+<div class="method-layout"><div class="method-intro"><header class="section-head"><div><p class="eyebrow"><span class="section-number">01</span> / CREATIVE FLOW</p><h2 id="method-heading">从想法到作品。</h2></div></header>
+<p class="section-intro">${esc(site.method.intro)} 每一次创造都经历规划、实现、验证与迭代，而不是止步于一次生成。</p>
+<a class="project-link method-link" href="#works">查看创造成果 ${arrow}</a></div>
+${flowGraph()}</div>
+<ol class="method-grid">${site.method.steps.map((s,i)=>`<li><span class="method-no">0${i+1}</span><span class="method-en">${esc(s.skills)}</span><h3>${esc(s.name)}</h3><p>${esc(s.text)}</p></li>`).join('')}</ol>
+</section>
 <section id="works" class="section shell" aria-labelledby="products-heading">
-${sectionHead('01','产品 / Products','PRODUCTS',products.length).replace('<h2>','<h2 id="products-heading">')}
+${sectionHead('02','产品 / Products','PRODUCTS',products.length).replace('<h2>','<h2 id="products-heading">')}
 <p class="section-intro">从学习、时间管理、专业摄影到行业实训。每个产品都从具体的需要出发。</p>
 <div class="feature-grid">${major.map(card).join('\n')}</div>
 <div class="compact-grid product-compact">${minor.map(small).join('\n')}</div>
 </section>
 <section id="tools" class="section shell" aria-labelledby="tools-heading">
-${sectionHead('02','工具 / Tools','TOOLS & EXPERIMENTS',tools.length).replace('<h2>','<h2 id="tools-heading">')}
+${sectionHead('03','工具 / Tools','TOOLS & EXPERIMENTS',tools.length).replace('<h2>','<h2 id="tools-heading">')}
 <p class="section-intro">解决工作与生活中的具体问题。</p>
 <div class="compact-grid">${tools.map(small).join('\n')}</div>
 </section>
 <section id="skills" class="section shell" aria-labelledby="skills-heading">
-${sectionHead('03','AI 技能 / Skills','SKILLS & WORKFLOWS',skills.length).replace('<h2>','<h2 id="skills-heading">')}
+${sectionHead('04','AI 技能 / Skills','SKILLS & WORKFLOWS',skills.length).replace('<h2>','<h2 id="skills-heading">')}
 <p class="section-intro">把开发、设计与内容创作经验，变为 AI 可执行的工作流。</p>
 ${skills.filter(w => w.featured).map(flagship).join('')}
 <div class="compact-grid skills-grid">${skills.filter(w => !w.featured).map(small).join('\n')}</div>
-</section>
-<section id="method" class="section shell method" aria-labelledby="method-heading">
-<header class="section-head"><div><p class="eyebrow"><span class="section-number">04</span> / HOW I BUILD</p><h2 id="method-heading">从想法到作品。</h2></div></header>
-<p class="section-intro">${esc(site.method.intro)}</p>
-<ol class="method-grid">${site.method.steps.map((s,i)=>`<li><span class="method-no">0${i+1}</span><span class="method-en">${esc(s.skills)}</span><h3>${esc(s.name)}</h3><p>${esc(s.text)}</p></li>`).join('')}</ol>
 </section>
 <section id="about" class="section shell about" aria-labelledby="about-heading">
 <div><p class="eyebrow"><span class="section-number">05</span> / ABOUT ME</p><h2 id="about-heading">设计出身，<br><span>用 AI 创造。</span></h2><p class="about-name">${esc(p.name)} <span>·</span> ${esc(p.alias)}</p></div>
