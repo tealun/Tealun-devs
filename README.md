@@ -1,25 +1,21 @@
 # dev.tealun.com
 
-Tealun 摆渡人的项目集网站，部署在 Cloudflare Pages。
+Tealun 摆渡人的独立产品、工具与 AI 技能作品集。静态站点，无运行时依赖；沿用 Cloudflare Pages / 自有服务器的静态部署方式。
 
-- `content/site.json`：全部文字和数据（个人信息、作品、方法、联系方式）。改内容只改这里。
-- `src/`：样式、图标、Cloudflare 安全响应头。
-- `build.mjs`：把 `content/site.json` 生成为 `dist/index.html`，无需安装依赖。
+- `content/site.json`：个人介绍、作品资料、方法和联系方式，作品分为产品、工具及技能。
+- `build.mjs`：无依赖生成语义化 HTML；自动统计作品数，校验分组与链接。
+- `src/styles.css`：深色轻盈视觉、产品主题图形、响应式布局和键盘焦点样式。
+- `src/ambient.js`：低密度粒子、指针光场；触屏不追踪指针、遵循减少动态效果、后台停止动画。无第三方资源、无数据采集。
+- `src/_headers`：Cloudflare 安全响应头，仅允许同源脚本与样式。
 
-## 本地预览
+## 本地预览与部署
 
 ```bash
 node build.mjs
-# 然后用浏览器打开 dist/index.html
 ```
 
-## 部署（自有服务器）
-
-1. 运行 `node build.mjs`，生成 `dist/`。
-2. 把 `dist/` 里的全部文件上传到服务器上 `dev.tealun.com` 站点的网站根目录，覆盖旧文件。
-
-`dist/_headers` 是 Cloudflare 专用的安全响应头文件，普通服务器不会读取，上传时可以不传；需要的话把同样的响应头写进 nginx 配置。
+生成 `dist/` 后，通过本地 HTTP 服务器查看；部署时将完整 `dist/` 上传到现有站点根目录。自有 Nginx 服务器须同步同源脚本 CSP，不能继续使用旧版 `script-src 'none'`。不需要外部字体、API 或依赖。
 
 ## 作品字段
 
-`works` 里每一项：`size`（`lead` 主打、`normal` 常规、`tool` 开源工具、`minor` 次要）、`name`、`subtitle`、`status`（`live` 已上线、`dev` 开发中、`open` 开源）、`what`、`facts`（标签与数值）、`note`、`code`、`links`。改了数字记得更新 `dataAsOf`。
+`name`、`group`（products / tools / skills）、`status`、`what` 为必需字段；`subtitle`、`links`、`featured`、`visual`、`highlight`、`code` 为可选字段。上线状态仅在有可靠依据时标记；私有项目不提供私有仓库入口。更新作品资料后同步 `dataAsOf`。

@@ -2,30 +2,31 @@
   "person": {
     "name": "Tealun",
     "alias": "摆渡人",
+    "eyebrow": "DESIGN · AI · INDEPENDENT DEVELOPMENT",
     "lead": [
-      "品牌设计师，用 AI 开发产品。",
-      "持续把灵感变成能运行、能展示、能继续生长的作品。"
+      "把想法变成",
+      "可运行的作品。"
     ],
-    "intro": "从需求讨论、规划、写代码到上线和维护，我的每个产品都和 AI 一起完成。这里放着这些作品，以及让 AI 稳定做对事情的那套方法，每一句话都能在代码仓库里找到出处。",
-    "quote": [
-      "以前是手跟不上脑子，",
-      "现在是脑子跟不上手。"
-    ],
+    "intro": "我是 Tealun，品牌设计师，也是一名 AI 时代的独立开发者。从一个真实需求出发，让设计、代码与 AI 一起，把想法推向可以使用的产品。",
     "about": [
-      "我叫 Tealun，在 X 上叫摆渡人。品牌设计出身，现在用 AI 把真实需求做成产品。",
-      "方法在上面，技能是开源的，欢迎拿去用，也欢迎来聊。"
+      "我习惯从真实问题出发：设计、内容、工作流，或那些本来可以做得更好的日常体验。AI 让我能够跨越技能之间的边界，也让我有机会亲手完成从灵感到产品的全过程。",
+      "这个作品集记录的不只是我做了什么，也记录着我如何用 AI 建立一套持续创造、验证与改进的工作方式。"
     ],
     "contacts": [
       {
-        "label": "X @TealunDu",
-        "url": "https://x.com/TealunDu"
-      },
-      {
-        "label": "GitHub @tealun",
+        "label": "GitHub",
         "url": "https://github.com/tealun"
       },
       {
-        "label": "Telegram 群",
+        "label": "X / @TealunDu",
+        "url": "https://x.com/TealunDu"
+      },
+      {
+        "label": "个人博客",
+        "url": "https://tealun.com"
+      },
+      {
+        "label": "Telegram",
         "url": "https://t.me/MoreadChat"
       }
     ]
@@ -33,50 +34,43 @@
   "dataAsOf": "2026 年 12 月",
   "works": [
     {
-      "size": "lead",
       "name": "沫读",
-      "subtitle": "Moread",
+      "subtitle": "Moread · 英语精读",
+      "group": "products",
       "status": "live",
-      "what": "面向中学生的 AI 英语精读小程序。把原版英文文章拆成七天学习路径，每天 25 分钟，覆盖词汇、长难句、段落理解、思辨讨论和写作输出。",
-      "facts": [
-        {
-          "label": "注册用户",
-          "value": "800+"
-        },
-        {
-          "label": "审计报告",
-          "value": "120 份"
-        },
-        {
-          "label": "写代码前的文档审计",
-          "value": "5 轮"
-        }
-      ],
-      "note": "我最早也是最久的产品。一位免费用户白用了十周，我从后台数据里看出不对，带着 AI 查出了扣费漏洞。",
+      "what": "每天一个番茄钟，七天读透一篇英文文章。把 AI 选文、词汇、精读、思考与输出融入持续的英语学习。",
       "links": [
         {
           "label": "www.moread.ink",
           "url": "https://www.moread.ink"
         }
-      ]
+      ],
+      "featured": true,
+      "visual": "read",
+      "highlight": "25 分钟 × 7 天"
     },
     {
-      "size": "normal",
-      "name": "Kelibron",
-      "subtitle": "三维精密测量实训室",
+      "name": "Tiko.day",
+      "subtitle": "AI 日程与任务管理",
+      "group": "products",
       "status": "live",
-      "what": "浏览器里的三维实训室。拿游标卡尺、千分尺去量真实尺寸的零件，读数和判定都按计量规则来。",
-      "facts": [
+      "what": "用自然语言记录计划，把日程、任务、项目与笔记重新连接起来。让 AI 协助安排，让自己掌握时间。",
+      "links": [
         {
-          "label": "经验账本",
-          "value": "70 条"
-        },
-        {
-          "label": "测试文件",
-          "value": "64 个"
+          "label": "tiko.day",
+          "url": "https://tiko.day"
         }
       ],
-      "note": "从这个项目里提炼出了开源技能 Labsmith，教 AI 做“测得准、讲得对”的行业实训室。",
+      "featured": true,
+      "visual": "time",
+      "highlight": "Google 日历与任务同步"
+    },
+    {
+      "name": "Kelibron",
+      "subtitle": "三维精密测量实训室",
+      "group": "products",
+      "status": "live",
+      "what": "在浏览器中使用三维量具，学习真实的测量操作与读数规则。让精密测量知识变得可交互、可练习。",
       "links": [
         {
           "label": "kelibron.com",
@@ -86,98 +80,62 @@
           "label": "Labsmith 技能",
           "url": "https://github.com/tealun/labsmith"
         }
-      ]
-    },
-    {
-      "size": "normal",
-      "name": "Tiko.day",
-      "subtitle": "AI 日程助手",
-      "status": "live",
-      "what": "融合日程、任务、项目与笔记的 AI 助手。通过自然语言录入与管理事项，支持 Google 日历、Google Tasks 同步，AI 写入由用户确认。",
-      "facts": [
-        {
-          "label": "从建仓库到上线",
-          "value": "10 天"
-        },
-        {
-          "label": "前 13 次提交",
-          "value": "全是文档"
-        },
-        {
-          "label": "端到端测试",
-          "value": "54 组"
-        }
       ],
-      "links": [
-        {
-          "label": "tiko.day",
-          "url": "https://tiko.day"
-        }
-      ]
+      "featured": true,
+      "visual": "measure",
+      "highlight": "交互式测量仿真"
     },
     {
-      "size": "normal",
       "name": "Foodoot",
       "subtitle": "AI 菜品摄影",
+      "group": "products",
       "status": "dev",
-      "what": "将餐厅随手拍的菜品转化为专业摄影素材，重点保留真实食材、餐具与菜品形态，并统一整套餐单的摄影风格。",
+      "what": "让随手拍的菜品成为具有统一风格的专业餐饮摄影素材，同时保留真实食材、餐具及菜品形态。",
       "links": [
         {
           "label": "foodoot.com",
           "url": "https://foodoot.com"
         }
-      ]
+      ],
+      "featured": true,
+      "visual": "food",
+      "highlight": "主体保真 / 摄影风格"
     },
     {
-      "size": "normal",
       "name": "BaZiArc",
-      "subtitle": "八字排盘与解读工具",
+      "subtitle": "东方传统文化体验",
+      "group": "products",
       "status": "dev",
-      "what": "以四柱排盘为基础的东方传统命理文化体验工具，规划结构化专题报告与 AI 辅助解读。",
+      "what": "以四柱排盘为入口，探索结构化的传统命理文化体验与 AI 辅助解读。",
       "links": [
         {
           "label": "baziarc.com",
           "url": "https://baziarc.com"
         }
-      ]
-    },
-    {
-      "size": "tool",
-      "name": "Tealun Dev PDCA",
-      "subtitle": "AI 开发闭环技能套件",
-      "status": "open",
-      "what": "把规划、执行、检查和改进组织为 AI 开发闭环，五个核心技能分工协作，并提供代码讲解技能 Explainer。适用于 Claude Code、Codex、Cursor 等 AI 开发工具。",
-      "code": [
-        "/plugin marketplace add tealun/tealun-plugins",
-        "/plugin install dev-pdca@tealun"
       ],
-      "links": [
-        {
-          "label": "在 GitHub 查看",
-          "url": "https://github.com/tealun/Tealun-Dev-PDCA"
-        }
-      ]
+      "featured": true,
+      "visual": "bazi",
+      "highlight": "结构化命盘与报告"
     },
     {
-      "size": "minor",
       "name": "企业名片 SaaS",
-      "what": "企业微信第三方服务商模式的电子名片系统。员工从企微或微信打开名片并分享，客户访问后可保存、加企微，企业后台统计访问和转化。前 18 次提交没有一行产品代码，文档审计在写代码前就查出了一个不用登录就能写入个人信息的接口。",
+      "subtitle": "企微电子名片",
+      "group": "products",
+      "status": "dev",
+      "what": "面向企业微信的电子名片系统，连接员工分享、客户访问与企业侧转化分析。",
       "links": [
         {
           "label": "在 GitHub 查看",
           "url": "https://github.com/tealun/business-card-saas"
         }
-      ],
-      "status": "dev",
-      "tech": "NestJS、PostgreSQL、Redis、微信小程序"
+      ]
     },
     {
-      "size": "minor",
       "name": "PDF3DREADER",
-      "subtitle": "3D PDF 阅读器",
+      "subtitle": "三维 PDF 阅读器",
+      "group": "products",
       "status": "dev",
-      "what": "把静态 PDF 产品目录做成 3D 翻页阅读，服务 B2B 工业品采购，后续接入搜索、标注、导出和 AI 问答。",
-      "tech": "React、Three.js、PDF.js",
+      "what": "把静态 PDF 产品目录转化为可交互的三维翻页阅读体验。",
       "links": [
         {
           "label": "在 GitHub 查看",
@@ -186,33 +144,31 @@
       ]
     },
     {
-      "size": "minor",
       "name": "萝卜逃了个逃",
       "subtitle": "Carrot Run · 微信小游戏",
+      "group": "products",
       "status": "已归档",
-      "what": "一款横屏自动奔跑与躲避玩法的微信小游戏，围绕角色成长、变身与关卡挑战设计。开发过程中的方法沉淀为 Gamesmith。",
+      "what": "一根不想被吃掉的胡萝卜，在跑酷、躲避与变身中展开逃亡冒险。",
       "links": [
         {
-          "label": "在 GitHub 查看",
+          "label": "相关开发技能 Gamesmith",
           "url": "https://github.com/tealun/gamesmith"
         }
       ]
     },
     {
-      "size": "minor",
       "name": "PropMaster",
       "subtitle": "InDesign AI 插件",
+      "group": "tools",
       "status": "dev",
-      "what": "为 InDesign 提供 AI 辅助排版与内容识别能力，可将选区里的矢量伪表识别、转换为可编辑的原生表格。",
-      "tech": "TypeScript、UXP"
+      "what": "让 AI 在 InDesign 内理解选区、识别矢量伪表，并将其转为可编辑的原生表格。"
     },
     {
-      "size": "minor",
       "name": "ArchiveBot",
       "subtitle": "Telegram 归档机器人",
+      "group": "tools",
       "status": "open",
-      "what": "个人部署的 Telegram 内容归档 Bot。文字、链接、图片、视频、文档发给它，就会分类保存，可搜索、打标签、导出和备份。",
-      "tech": "Python、SQLite FTS5、Docker",
+      "what": "把发给 Telegram 机器人的链接、图片、文字与文档，整理为可搜索、可导出的个人资料库。",
       "links": [
         {
           "label": "在 GitHub 查看",
@@ -221,12 +177,11 @@
       ]
     },
     {
-      "size": "minor",
       "name": "WriteWithAI",
       "subtitle": "公众号写作工作流",
+      "group": "tools",
       "status": "open",
-      "what": "微信公众号创作辅助系统。选题、素材、大纲、风格学习、去 AI 味、润色和归档交给它，人只在正文判断和修改处介入。",
-      "tech": "Python Agent runtime、SQLite、CLI",
+      "what": "将选题、素材、大纲、风格学习与润色串成协作流程，让写作者把注意力留给判断和表达。",
       "links": [
         {
           "label": "在 GitHub 查看",
@@ -235,18 +190,18 @@
       ]
     },
     {
-      "size": "minor",
       "name": "NovelStudio",
       "subtitle": "AI 小说创作系统",
+      "group": "tools",
       "status": "dev",
-      "what": "面向长篇小说创作的 AI 工作流，组织世界观、人物、情节、章节与多轮审查，支持多种 AI 开发工具。"
+      "what": "让 AI 协助组织长篇小说的世界观、人物、剧情、章节与多轮审查。"
     },
     {
-      "size": "minor",
       "name": "TeleClient",
       "subtitle": "Telegram 消息转发工具",
+      "group": "tools",
       "status": "已开发",
-      "what": "支持群组消息监听、筛选、去重与转发，并扩展为多用户配置与消息转发系统。",
+      "what": "在 Telegram 群组之间监听、筛选、去重与转发消息，支持多用户配置。",
       "links": [
         {
           "label": "在 GitHub 查看",
@@ -255,12 +210,11 @@
       ]
     },
     {
-      "size": "minor",
       "name": "moread-content",
       "subtitle": "英语学习数据仓库",
+      "group": "tools",
       "status": "dev",
-      "what": "面向初高中学习者的英语内容资源库：19 个词库、73,542 词，CEFR、考试、词频三类词表，以 ECDICT 77 万词条为底座。",
-      "tech": "FastAPI、SQLite、JSON 词库",
+      "what": "为英语学习产品构建词典、分级词表、考试词库与内容资源的数据底座。",
       "links": [
         {
           "label": "在 GitHub 查看",
@@ -269,42 +223,11 @@
       ]
     },
     {
-      "size": "minor",
-      "name": "TradingBot / TradingUser",
-      "subtitle": "加密货币交易工具",
-      "status": "已开发",
-      "what": "结合交易机器人、用户管理、策略配置与 Telegram 交互的自动化交易工具。"
-    },
-    {
-      "size": "minor",
-      "name": "5min-BTC-Polymarket",
-      "subtitle": "预测市场策略研究",
-      "status": "dev",
-      "what": "面向 BTC 五分钟预测市场的策略研究与自动化执行工具，包含模拟成交及风险控制能力。"
-    },
-    {
-      "size": "minor",
-      "name": "Tealun-devs",
-      "subtitle": "个人开发作品集",
-      "status": "live",
-      "what": "记录个人产品、开源工具和 AI 开发实践的作品集网站。",
-      "links": [
-        {
-          "label": "dev.tealun.com",
-          "url": "https://dev.tealun.com"
-        },
-        {
-          "label": "在 GitHub 查看",
-          "url": "https://github.com/tealun/Tealun-devs"
-        }
-      ]
-    },
-    {
-      "size": "minor",
       "name": "Tchat",
       "subtitle": "微信公众号管理系统",
+      "group": "tools",
       "status": "已归档",
-      "what": "早期 PHP 项目，面向微信公众号提供智能回复、自定义菜单、活动和内容发布管理。",
+      "what": "早期 PHP 开发实践，为微信公众号提供回复、菜单、活动与内容管理。",
       "links": [
         {
           "label": "在 GitHub 查看",
@@ -313,11 +236,30 @@
       ]
     },
     {
-      "size": "minor",
+      "name": "Tealun Dev PDCA",
+      "subtitle": "AI 开发闭环 · 核心方法论",
+      "group": "skills",
+      "status": "open",
+      "what": "把规划、执行、审计、修复与经验沉淀变成可重复的 AI 开发流程。五个核心技能与 Explainer 协作，让每一次开发有明确目标，也有可验证的结果。",
+      "links": [
+        {
+          "label": "在 GitHub 查看",
+          "url": "https://github.com/tealun/Tealun-Dev-PDCA"
+        }
+      ],
+      "featured": true,
+      "visual": "loop",
+      "code": [
+        "/plugin marketplace add tealun/tealun-plugins",
+        "/plugin install dev-pdca@tealun"
+      ]
+    },
+    {
       "name": "Labsmith",
       "subtitle": "行业实训室开发技能",
+      "group": "skills",
       "status": "open",
-      "what": "将三维精密测量实训室的开发经验抽象为可复用的 AI 技能，强调交互仿真、测量准确、教学正确与可验证性。",
+      "what": "将行业三维实训室的开发经验整理成可复用的技能，强调测量正确性、教学逻辑与交互验证。",
       "links": [
         {
           "label": "在 GitHub 查看",
@@ -326,11 +268,11 @@
       ]
     },
     {
-      "size": "minor",
       "name": "Gamesmith",
       "subtitle": "小游戏开发技能",
+      "group": "skills",
       "status": "open",
-      "what": "面向独立开发者的阶段化小游戏开发技能，覆盖立项、玩法原型、工程架构、关卡、美术、真机调试及上线准备。",
+      "what": "从玩法原型到关卡、美术、真机调试与上线准备，帮助独立开发者与 AI 完成小游戏开发。",
       "links": [
         {
           "label": "在 GitHub 查看",
@@ -339,11 +281,11 @@
       ]
     },
     {
-      "size": "minor",
       "name": "Design-to-Dev",
       "subtitle": "设计到开发原型技能",
+      "group": "skills",
       "status": "open",
-      "what": "把设计稿、截图或产品想法转化为可交互原型、设计规范与开发交接文档。",
+      "what": "把设计稿、截图或产品构想变为可交互原型、设计规范与开发交接文档。",
       "links": [
         {
           "label": "在 GitHub 查看",
@@ -352,11 +294,11 @@
       ]
     },
     {
-      "size": "minor",
       "name": "Document Illustrator",
       "subtitle": "AI 文档配图技能",
+      "group": "skills",
       "status": "open",
-      "what": "理解文档内容、归纳主题，并生成配套的图像与封面。",
+      "what": "理解文章与文档的主题，规划并生成具有明确表达目的的封面与配图。",
       "links": [
         {
           "label": "在 GitHub 查看",
@@ -365,11 +307,11 @@
       ]
     },
     {
-      "size": "minor",
       "name": "Manufacturing Tech Article",
       "subtitle": "制造业技术写作技能",
+      "group": "skills",
       "status": "open",
-      "what": "用于制造业 B 端技术文章的撰写和审核，提供文体骨架、素材检查、参数表达与质量审核标准。",
+      "what": "面向制造业 B 端内容，提供结构、素材、技术参数表达和稿件审核的专业判断规则。",
       "links": [
         {
           "label": "在 GitHub 查看",
@@ -379,28 +321,29 @@
     }
   ],
   "method": {
-    "intro": "每个项目都走同样的四步。每一步由一个技能把关，AI 每次开工都会照着做。",
+    "intro": "不是让 AI 多写代码，而是让它在每个阶段做对事情。",
     "steps": [
       {
-        "name": "规划",
-        "skills": "Planner 与 Auditor",
-        "text": "先和 AI 把需求聊透，写成一套给 AI 看的文档，再审计这份规划。我读完觉得能实施，它才能写代码。"
+        "name": "想清楚",
+        "skills": "PLAN",
+        "text": "把需求、边界与验收条件变成 AI 和人都能理解的规划。"
       },
       {
-        "name": "搭框架",
-        "skills": "Tasker 与 Bugfixer",
-        "text": "先定技术、数据库、部署方式和模块之间的约定。地基打牢，AI 才不会到处另起炉灶。"
+        "name": "做出来",
+        "skills": "DO",
+        "text": "沿着可执行的契约逐步实现，让每一项功能都有清晰的交付物。"
       },
       {
-        "name": "做功能",
-        "skills": "Tasker、Bugfixer 与 Auditor",
-        "text": "做一个功能，审一轮。没有证据不许说完成，没复现不许修 bug，审计用不同模型交叉做。"
+        "name": "验明白",
+        "skills": "CHECK",
+        "text": "用证据检查功能与风险：没有复现不修复，没有验证不说完成。"
       },
       {
-        "name": "沉淀",
-        "skills": "Evolver",
-        "text": "每个踩过的坑都写进经验账本，变成测试或规则。同一个坑，只踩一次。"
+        "name": "留下方法",
+        "skills": "ACT",
+        "text": "把真实经验转化为规则、测试与下一次开发的起点。"
       }
     ]
   }
 }
+
