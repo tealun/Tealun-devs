@@ -133,23 +133,34 @@ const flowGraph = () => {
 };
 const fullName = `${p.name} · ${p.alias}`;
 const html = `<!doctype html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-palette="spectrum">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>${esc(fullName)}｜设计与 AI 产品创造</title>
-<meta name="description" content="${esc(p.intro)}">
-<meta property="og:title" content="${esc(fullName)}｜设计与 AI 产品创造">
-<meta property="og:description" content="${esc(p.intro)}">
+<title>Tealun Devs｜AI 独立开发者 · 产品、开源工具与 AI 技能</title>
+<meta name="description" content="Tealun（摆渡人）的 AI 独立开发作品集：通过 Vibe Coding 与 AI 辅助编程创造沫读、Tiko.day、Foodoot 等产品，分享开源工具、AI Agent 技能与开发工作流。">
+<meta name="author" content="Tealun">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta property="og:title" content="Tealun Devs｜AI 独立开发者 · 产品、开源工具与 AI 技能">
+<meta property="og:description" content="以 AI 为助力，让灵感持续落地。Tealun 的产品、开源工具与 AI 技能作品集。">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://dev.tealun.com/">
+<meta property="og:image" content="https://dev.tealun.com/og-card.svg">
+<meta property="og:site_name" content="Tealun Devs">
 <link rel="canonical" href="https://dev.tealun.com/">
-<meta name="twitter:card" content="summary">
+<link rel="alternate" hreflang="zh-CN" href="https://dev.tealun.com/">
+<link rel="alternate" hreflang="en" href="https://dev.tealun.com/en/">
+<link rel="alternate" hreflang="x-default" href="https://dev.tealun.com/">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@TealunDu">
+<meta name="twitter:title" content="Tealun Devs｜AI 独立开发者">
+<meta name="twitter:description" content="以 AI 为助力，让灵感持续落地。">
+<meta name="twitter:image" content="https://dev.tealun.com/og-card.svg">
 <meta name="theme-color" content="#171615">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/styles.css">
 
+<script src="/lang.js" defer></script>
 <script src="/flow.js" defer></script>
 <script src="/ambient.js" defer></script>
 <script src="/qr.js" defer></script>
@@ -160,13 +171,14 @@ const html = `<!doctype html>
 <input class="theme-check" type="checkbox" id="theme" role="switch" aria-label="浅色模式" autocomplete="off">
 <div class="page">
 <header class="site-header"><div class="shell nav">
-<a class="wordmark" href="#top" aria-label="Tealun 首页"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none"><path d="M4 8h24M16 8v21" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/><circle cx="24" cy="20" r="2" fill="currentColor"/></svg></span><span>tealun<span class="brand-period"> / devs</span></span></a>
+<a class="wordmark" href="#top" aria-label="Tealun 首页"><span class="brand-mark brand-logo" aria-hidden="true"><svg viewBox="0 0 32 32"><path class="m1" d="M3 3h13v5H8v8H3z"/><path class="m2" d="M16 5h13v13h-5v-8h-8z"/><path class="m3" d="M3 16h8v8h5v5H3z"/><path class="m4" d="M16 16h5v8h8v5H16z"/></svg></span><span>tealun<span class="brand-period"> / devs</span></span></a>
 <nav aria-label="主要导航"><a href="#method">方法</a><a href="#works">产品</a><a href="#tools">工具</a><a href="#skills">技能</a><a href="#about">关于</a></nav>
-<div class="nav-end"><a class="header-link" href="https://github.com/tealun">GitHub ${arrow}</a>
-<label for="theme" class="theme-switch" title="切换明暗模式">
-<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7">
-<g class="sun"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></g>
-<path class="moon" d="M20 14.4A9 9 0 0 1 9.6 4 8.4 8.4 0 1 0 20 14.4Z"/></svg></label></div>
+<div class="nav-end">
+<a class="lang-switch" href="/en/" aria-label="Switch to English">EN</a>
+<a class="header-link" href="https://github.com/tealun">GitHub ${arrow}</a>
+<details class="palette-menu control-menu"><summary aria-label="选择配色" title="选择配色"><svg class="palette-wheel" viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="palette-wheel-gradient" x1="3" y1="3" x2="21" y2="21"><stop offset="0" stop-color="#79bca9"/><stop offset=".32" stop-color="#80a6cf"/><stop offset=".62" stop-color="#9a86c2"/><stop offset=".84" stop-color="#c88b68"/><stop offset="1" stop-color="#d6bc73"/></linearGradient></defs><circle cx="12" cy="12" r="8.2" fill="none" stroke="url(#palette-wheel-gradient)" stroke-width="4"/><circle cx="12" cy="12" r="3.7" fill="var(--bg)"/></svg></summary><div class="control-popover palette-popover" role="menu"><button type="button" data-palette="spectrum"><i class="swatch swatch--spectrum"></i><span>光谱金属</span></button><button type="button" data-palette="jade"><i class="swatch swatch--jade"></i><span>青玉</span></button><button type="button" data-palette="ice"><i class="swatch swatch--ice"></i><span>冰蓝</span></button><button type="button" data-palette="violet"><i class="swatch swatch--violet"></i><span>紫晶</span></button><button type="button" data-palette="copper"><i class="swatch swatch--copper"></i><span>原铜</span></button></div></details>
+<details class="theme-menu control-menu"><summary aria-label="外观模式" title="外观模式"><svg class="theme-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg></summary><div class="control-popover theme-popover" role="menu"><button type="button" data-theme-mode="system"><span>跟随系统</span></button><button type="button" data-theme-mode="dark"><span>深色</span></button><button type="button" data-theme-mode="light"><span>浅色</span></button></div></details>
+</div>
 </div></header>
 <main id="top">
 <section class="hero" aria-labelledby="hero-title">
@@ -237,4 +249,16 @@ rmSync('dist', { recursive: true, force: true });
 mkdirSync('dist');
 for (const f of readdirSync('src')) cpSync(`src/${f}`, `dist/${f}`);
 writeFileSync('dist/index.html', html);
-console.log(`built dist/index.html: ${site.works.length} works (${products.length} products, ${tools.length} tools, ${skills.length} skills)`);
+mkdirSync('dist/en', { recursive: true });
+const enHtml = html
+  .replace('<html lang="zh-CN" data-palette="spectrum">','<html lang="en" data-palette="spectrum">')
+  .replace('<title>Tealun Devs｜AI 独立开发者 · 产品、开源工具与 AI 技能</title>','<title>Tealun Devs | AI Indie Developer · Products, Open-Source Tools & AI Skills</title>')
+  .replace('<meta name="description" content="Tealun（摆渡人）的 AI 独立开发作品集：通过 Vibe Coding 与 AI 辅助编程创造沫读、Tiko.day、Foodoot 等产品，分享开源工具、AI Agent 技能与开发工作流。">','<meta name="description" content="Tealun’s AI-powered indie developer portfolio: products including Moread, Tiko.day and Foodoot, plus open-source tools, AI agent skills and Vibe Coding workflows.">')
+  .replace('<meta property="og:title" content="Tealun Devs｜AI 独立开发者 · 产品、开源工具与 AI 技能">','<meta property="og:title" content="Tealun Devs | AI Indie Developer · Products, Open-Source Tools & AI Skills">')
+  .replace('<meta property="og:description" content="以 AI 为助力，让灵感持续落地。Tealun 的产品、开源工具与 AI 技能作品集。">','<meta property="og:description" content="AI as leverage. Keep turning ideas into real products.">')
+  .replace('<meta property="og:url" content="https://dev.tealun.com/">','<meta property="og:url" content="https://dev.tealun.com/en/">')
+  .replace('<link rel="canonical" href="https://dev.tealun.com/">','<link rel="canonical" href="https://dev.tealun.com/en/">')
+  .replace('<meta name="twitter:title" content="Tealun Devs｜AI 独立开发者">','<meta name="twitter:title" content="Tealun Devs | AI Indie Developer">')
+  .replace('<meta name="twitter:description" content="以 AI 为助力，让灵感持续落地。">','<meta name="twitter:description" content="AI as leverage. Keep turning ideas into real products.">');
+writeFileSync('dist/en/index.html', enHtml);
+console.log(`built dist/index.html + dist/en/index.html: ${site.works.length} works (${products.length} products, ${tools.length} tools, ${skills.length} skills)`);
