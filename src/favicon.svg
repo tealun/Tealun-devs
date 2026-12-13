@@ -1,2 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="12" fill="#26201b"/><text x="32" y="44" text-anchor="middle" font-family="Songti SC, Noto Serif SC, serif" font-weight="700" font-size="36" fill="#e7a17d">渡</text></svg>
-
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="12" fill="#171615"/><path d="M8 8h25v10H18v15H8z" fill="#d9ddd9"/><path d="M31 12h25v25H46V22H31z" fill="#8da8c5"/><path d="M8 31h15v15h10v10H8z" fill="#77b39f"/><path d="M31 31h10v15h15v10H31z" fill="#9a87bb"/></svg>
