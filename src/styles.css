@@ -138,3 +138,22 @@
 .qr-corner--tl{left:-3px;top:-3px}.qr-corner--tr{right:-3px;top:-3px;transform:rotate(90deg)}.qr-corner--bl{left:-3px;bottom:-3px;transform:rotate(-90deg)}.qr-corner--br{right:-3px;bottom:-3px;transform:rotate(180deg)}
 #carrot-instructions{font-size:14px;color:var(--ink);margin-bottom:4px}.qr-original{justify-content:center;min-height:44px}
 html:has(.qr-dialog[open]){overflow:hidden}
+
+/* Final brand controls: spectrum metal is the default palette. */
+:root{--accent:#7eb8aa;--accent2:#91a9c6;--accent-hi:#8fcdbd;--accent-soft:#263331;--spec-jade:#76b9a7;--spec-ice:#86a5cd;--spec-violet:#9886bd;--pointer-copper:#c9815c}
+html[data-palette="spectrum"]{--accent:#7eb8aa;--accent2:#91a9c6;--accent-hi:#91cdbd;--accent-soft:#253330}
+html[data-palette="jade"]{--accent:#69ad96;--accent2:#84c4ae;--accent-hi:#8fd7bd;--accent-soft:#21352f}
+html[data-palette="ice"]{--accent:#719bc7;--accent2:#91b8dc;--accent-hi:#9cc7ec;--accent-soft:#222f3c}
+html[data-palette="violet"]{--accent:#927ab1;--accent2:#b39bc9;--accent-hi:#c0a7dc;--accent-soft:#302738}
+html[data-palette="copper"]{--accent:#b86f49;--accent2:#d19a79;--accent-hi:#e3aa83;--accent-soft:#38271f}
+html[data-palette="spectrum"] .section-number,html[data-palette="spectrum"] .hero-stats strong,html[data-palette="spectrum"] .method-no,html[data-palette="spectrum"] .hero-accent{color:var(--accent-hi)}
+html[data-palette="spectrum"] .status--live .status__dot,html[data-palette="spectrum"] .creative-flow .pulse,html[data-palette="spectrum"] .project-symbol .icon-packet-core{color:var(--spec-jade);fill:var(--spec-jade);filter:drop-shadow(0 0 5px color-mix(in srgb,var(--spec-jade) 70%,transparent))}
+.brand-logo svg{width:24px;height:24px;display:block}.brand-logo .m1{fill:#d9ddd9}.brand-logo .m2{fill:#8da8c5}.brand-logo .m3{fill:#77b39f}.brand-logo .m4{fill:#9a87bb}
+.nav-end{display:flex;align-items:center;gap:7px}.lang-switch{font:11px/1 "Tealun Matrix",ui-monospace,monospace;letter-spacing:.05em;color:var(--muted);min-width:32px;text-align:center}
+.control-menu{position:relative}.control-menu>summary{list-style:none;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;cursor:pointer;color:var(--muted);transition:background .2s,color .2s}.control-menu>summary::-webkit-details-marker{display:none}.control-menu>summary:hover,.control-menu[open]>summary{background:var(--line);color:var(--ink)}
+.palette-wheel{width:22px;height:22px}.theme-icon{width:20px;height:20px}.control-popover{position:absolute;right:0;top:46px;z-index:40;min-width:164px;padding:8px;background:color-mix(in srgb,var(--panel) 94%,transparent);border:1px solid var(--line);border-radius:12px;box-shadow:0 18px 55px #0007;backdrop-filter:blur(16px)}
+.control-popover button{appearance:none;width:100%;border:0;background:transparent;color:var(--muted);display:flex;align-items:center;gap:10px;padding:10px 11px;border-radius:8px;text-align:left;font:12px/1.3 inherit;cursor:pointer}.control-popover button:hover,.control-popover button[aria-pressed="true"]{background:var(--line);color:var(--ink)}
+.swatch{width:18px;height:18px;border-radius:50%;box-shadow:inset 0 0 0 1px #ffffff30}.swatch--spectrum{background:conic-gradient(from 25deg,#76b9a7,#86a5cd,#9886bd,#c9815c,#76b9a7)}.swatch--jade{background:#69ad96}.swatch--ice{background:#719bc7}.swatch--violet{background:#927ab1}.swatch--copper{background:#b86f49}
+#theme:checked ~ .page .control-popover{box-shadow:0 18px 55px #5b392014;background:#fffdf9f2}#theme:checked ~ .page .brand-logo .m1{fill:#333b39}#theme:checked ~ .page .project-art{color:var(--accent2)}#theme:checked ~ .page .project-art :is(.accent,.icon-trail){stroke:var(--accent)}#theme:checked ~ .page .project-art :is(.spark,.icon-packet-core){fill:var(--accent)}#theme:checked ~ .page .creative-flow{--dot:var(--accent);--on:#34765e}#theme:checked ~ .page .button--primary{background:var(--accent);color:#fff}
+.palette-menu,.theme-menu{touch-action:manipulation}
+@media(max-width:760px){.header-link{display:none}.nav-end{gap:2px}.lang-switch{min-width:28px}.control-menu>summary{width:34px;height:34px}.control-popover{position:fixed;right:14px;top:76px;min-width:174px}}
