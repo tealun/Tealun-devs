@@ -43,6 +43,16 @@ export function checkProjectDemos() {
   assert(!renderProjectDemo(unsafe).includes('<script>'));
   assert(renderProjectDemo(unsafe).includes('&lt;script&gt;'));
 
+  const measurement = renderProjectDemo(site.works.find(w => w.demo.kind === 'measure'));
+  for (const part of ['demo-caliper-beam', 'demo-caliper-slider', 'demo-workpiece', 'demo-workpiece-hole', 'demo-measure-value', 'demo-measure-wait']) assert(measurement.includes(part), `Missing recognizable measuring part: ${part}`);
+  assert(measurement.includes('cx="163" cy="184" r="51"'), 'Workpiece is tangent to fixed x=112 and closed sliding x=214 jaws');
+  assert(css.includes('@keyframes caliper-close') && css.includes('44%,84%{transform:translateX(0)}'));
+  assert(css.includes('@keyframes caliper-result{0%,44%,84%,100%{opacity:0}45%,83%{opacity:1}}'), 'Reading appears only during the closed-jaw interval');
+  const carrot = renderProjectDemo(site.works.find(w => w.demo.kind === 'carrot'));
+  for (const part of ['demo-carrot-body', 'demo-carrot-leaves', 'demo-carrot-eyes', 'demo-carrot-face', 'demo-carrot-leg']) assert(carrot.includes(part), `Missing mascot detail: ${part}`);
+  assert(!carrot.includes('demo-runner"'), 'Do not restore the rejected triangle mascot');
+  assert(css.includes('.demo-measure-wait{display:none}'), 'Reduced motion keeps the final measurement readable');
+
   // Exercise the actual shipped controller with controlled viewport and motion events.
   const docEvents = {}, reduceEvents = {};
   const reduce = { matches: false, addEventListener: (event, fn) => { reduceEvents[event] = fn; } };

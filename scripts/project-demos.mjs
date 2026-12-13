@@ -33,11 +33,23 @@ const scenes = {
       group(rect(382, 135, 64, 25, 'demo-fill') + check(388, 146), 'demo-slot', 2) +
       group(rect(345, 184, 61, 25, 'demo-fill') + path('M353 192h44m-44 8h28', 'demo-accent'), 'demo-slot', 4);
   },
-  measure: (l) => path('m95 103 58-31 58 31v72l-58 32-58-32Zm0 0 58 32 58-32m-58 32v72', 'demo-faint') +
-    path('M55 50v150h40V78h181v122h-29V78M76 50h285M108 50v13m19-13v8m19-8v13m19-13v8m19-8v13m19-13v8m19-8v13', 'demo-wire') +
-    group(path('M254 47v35h-15v120h-28v-59') + rect(241, 28, 75, 37) + text(279, 53, '24.80', 'demo-mono'), 'demo-jaw') +
-    wire('M285 117H358', 0, 5.5) + rect(359, 85, 85, 63) + text(401, 124, 'mm', 'demo-mono') + check(385, 177) +
-    text(97, 251, l[0]) + text(240, 251, l[1]) + text(393, 251, l[2]),
+  measure: (l) => {
+    // Outer faces stop at x=112 and x=214: exactly tangent to the 102-unit workpiece.
+    const ticks = Array.from({ length: 29 }, (_, i) => path(`M${94 + i * 11} 83v${i % 5 === 0 ? 12 : 6}`, 'demo-caliper-tick')).join('');
+    const fixedJaw = path('M66 96H92V137L112 151V223H96L66 184ZM84 82V48L96 36V82', 'demo-caliper-metal');
+    const movingJaw = path('M214 108H240V184L224 223H214ZM214 68V37L226 49V68', 'demo-caliper-metal');
+    const display = rect(188, 66, 100, 52, 'demo-caliper-metal', 7) + rect(199, 76, 78, 29, 'demo-caliper-screen', 3) +
+      group(text(238, 97, '--.--', 'demo-mono'), 'demo-measure-wait') +
+      group(text(238, 97, '24.80', 'demo-mono'), 'demo-measure-value') +
+      circle(267, 124, 6, 'demo-caliper-metal') + path('M264 120v8m3-9v10m3-8v6', 'demo-caliper-tick');
+    return rect(66, 82, 368, 16, 'demo-caliper-beam', 2) + ticks + fixedJaw +
+      circle(163, 184, 51, 'demo-workpiece') + circle(163, 184, 30, 'demo-workpiece-hole') +
+      path('M163 144v8m0 64v8M123 184h8m64 0h8', 'demo-faint') +
+      group(movingJaw + display, 'demo-caliper-slider') +
+      group(path('M112 174v20m102-20v20M112 237v14m102-14v14', 'demo-accent') + wire('M112 244H214', 0, 7), 'demo-measure-contact') +
+      text(416, 122, 'mm', 'demo-mono demo-footnote') +
+      text(84, 282, l[0]) + text(240, 282, l[1]) + text(392, 282, l[2]);
+  },
   food: (l) => rect(34, 60, 116, 150) + path('M77 75h30', 'demo-faint') + dish(92, 139) +
     wire('M165 136H300', 0, 6) + group(path('m216 107 8 15 17 2-13 12 3 17-15-8-15 8 3-17-12-12 17-2Z'), 'demo-ink') +
     rect(319, 54, 128, 159) + dish(383, 139) + group(path('M329 92V65h27m64 0h17v27M329 184v18h27m64 0h17v-18', 'demo-accent'), 'demo-ink') +
@@ -59,10 +71,22 @@ const scenes = {
   pdf: (l) => doc(32, 76, 75, 113) + text(70, 144, 'PDF', 'demo-mono') + wire('M119 137H196', 0, 7) +
     book(239, 88) + group(path('M283 88q27 5 52-14v56q-25 19-52 14Z', 'demo-accent'), 'demo-page') +
     text(72, 249, l[0]) + text(284, 249, l[1]) + path('M377 143h52m-10-9 10 9-10 9', 'demo-faint'),
-  carrot: (l) => path('M29 205h421M283 205v-37h31v37', 'demo-wire') +
-    group(path('M122 126q-16-12-16-22 14 0 23 14 0-21 11-24 8 16-5 28m-19 9q25-17 43 2l-22 53q-3 8-8 0Z') + circle(131, 142, 2, 'demo-core') + circle(145, 141, 2, 'demo-core'), 'demo-runner') +
-    path('M70 155h27m-37 14h35', 'demo-wire') + wire('M201 146q60-97 134 0', 0, 6) + circle(373, 157, 12, 'demo-accent') +
-    text(97, 255, l[0]) + text(252, 255, l[1]) + text(397, 255, l[2]),
+  carrot: (l) => {
+    // Rounded three-part silhouette echoes the supplied mascot, rather than a sharp triangle.
+    const leaves = path('M136 108C119 105 116 91 120 80C133 83 138 95 136 108ZM137 107C127 92 133 78 141 73C149 86 148 99 137 107ZM139 107C139 94 151 87 164 89C163 102 152 109 139 107Z', 'demo-carrot-leaves');
+    const body = path('M110 125Q110 107 137 107Q164 107 164 125V138Q164 151 150 153H124Q110 151 110 138ZM121 155H153V164Q153 174 143 175H131Q121 174 121 164ZM129 178H145V182Q145 189 137 193Q129 189 129 182Z', 'demo-carrot-body');
+    const eyes = '<g class="demo-carrot-eyes"><ellipse cx="126" cy="131" rx="5.5" ry="8"/><ellipse cx="148" cy="131" rx="5.5" ry="8"/>' + circle(127.5, 128, 1.7, 'demo-carrot-glint') + circle(149.5, 128, 1.7, 'demo-carrot-glint') + '</g>';
+    const face = eyes + path('M132 143q5 5 10 0M121 117q5-3 9 0m13 0q5-3 9 0', 'demo-carrot-face') + circle(118, 141, 3, 'demo-carrot-cheek') + circle(156, 141, 3, 'demo-carrot-cheek');
+    const limbs = path('M110 136q-10-5-15 5m69-7q8-6 15-2', 'demo-carrot-limbs') +
+      group(path('M131 188l-10 13h-9', 'demo-carrot-limbs'), 'demo-carrot-leg demo-carrot-leg-a') +
+      group(path('M145 188l9 13h10', 'demo-carrot-limbs'), 'demo-carrot-leg demo-carrot-leg-b');
+    return path('M29 205h421', 'demo-wire') + rect(277, 173, 33, 32, 'demo-obstacle', 4) +
+      path('M285 180h17m-17 8h10', 'demo-faint') +
+      path('M64 146h27m-36 16h34', 'demo-wire') +
+      wire('M184 165Q270 40 356 165', 0, 6) +
+      group(leaves + limbs + body + face, 'demo-carrot-runner') +
+      text(97, 263, l[0]) + text(252, 263, l[1]) + text(397, 263, l[2]);
+  },
   table: (l) => {
     const grid = (x, y, cls) => rect(x, y, 112, 106, cls) + path(`M${x + 34} ${y}v106m36-106v106M${x} ${y + 34}h112m-112 35h112`, cls);
     return grid(37, 78, 'demo-faint') + path('M29 95V69h28m72 0h29v28M29 167v26h28m72 0h29v-26', 'demo-accent') +

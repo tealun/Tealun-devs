@@ -175,9 +175,7 @@ html[data-palette="spectrum"] .status--live .status__dot,html[data-palette="spec
 .project-process .demo-ink{animation:demo-ink 8.4s ease-in-out infinite}
 .project-process .demo-slot,.project-process .demo-node{animation:demo-emphasis 8.4s ease-in-out infinite;animation-delay:var(--phase,0s)}
 .project-process .demo-day{animation:demo-day 8.4s ease-in-out infinite;animation-delay:var(--phase,0s)}
-.project-process .demo-jaw{animation:demo-fit 7s ease-in-out infinite}
 .project-process .demo-page{transform-origin:283px 120px;animation:demo-page 7s ease-in-out infinite}
-.project-process .demo-runner{animation:demo-jump 6s ease-in-out infinite}
 .project-demo[data-demo-state="paused"] .project-process *{animation-play-state:paused}
 .project--compact .project-demo{flex:none;width:100%;margin:0 0 22px;border-radius:4px;padding:0}
 .project--compact .project-demo .demo-label{font-size:21px}
@@ -185,9 +183,7 @@ html[data-palette="spectrum"] .status--live .status__dot,html[data-palette="spec
 @keyframes demo-ink{0%,12%,100%{opacity:.3}30%,85%{opacity:1}}
 @keyframes demo-emphasis{0%,100%{opacity:.48}18%,42%{opacity:1;stroke:var(--accent)}}
 @keyframes demo-day{0%,15%,100%{stroke:var(--muted);fill:var(--panel)}20%,80%{stroke:var(--accent);fill:color-mix(in srgb,var(--accent) 15%,var(--panel))}}
-@keyframes demo-fit{0%,12%,100%{transform:translateX(26px)}45%,85%{transform:translateX(0)}}
 @keyframes demo-page{0%,15%,100%{transform:scaleX(1)}45%,75%{transform:scaleX(-.75)}}
-@keyframes demo-jump{0%,20%,100%{transform:translate(0,0)}45%{transform:translate(96px,-72px)}65%,85%{transform:translate(198px,0)}}
 #theme:checked ~ .page .project-demo{background:var(--panel);color:var(--muted);--accent:#347665;--accent2:#3c608a;--accent-hi:#286e5c}
 html[data-palette="jade"] #theme:checked ~ .page .project-demo{--accent:#2d735b;--accent2:#397d67;--accent-hi:#20634c}
 html[data-palette="ice"] #theme:checked ~ .page .project-demo{--accent:#3c6797;--accent2:#416fa2;--accent-hi:#315d8b}
@@ -200,3 +196,36 @@ html[data-palette="copper"] #theme:checked ~ .page .project-demo{--accent:#98502
 @media(prefers-reduced-motion:reduce){.project-process .demo-read-result{opacity:1}}
 @media(max-width:760px){.nav .wordmark,.nav .nav-end{flex-shrink:0}.nav nav{min-width:0;overflow-x:auto;white-space:nowrap;scrollbar-width:none}.nav nav::-webkit-scrollbar{display:none}.nav nav a{flex:none}}
 @media(max-width:600px){.page .project-demo .demo-label{font-size:21px}.page .project-demo .demo-footnote{font-size:18px}}
+
+/* A mechanically legible caliper: fixed jaw, sliding carriage, ring and synchronized readout. */
+.project-process .demo-caliper-beam{fill:var(--panel);stroke:var(--muted)}
+.project-process .demo-caliper-tick{stroke:var(--muted);stroke-width:1;opacity:.7}
+.project-process .demo-caliper-metal{fill:var(--panel);stroke:var(--ink);stroke-width:2}
+.project-process .demo-caliper-screen{fill:color-mix(in srgb,var(--accent) 9%,var(--panel));stroke:var(--accent);stroke-width:1.5}
+.project-process .demo-workpiece{fill:color-mix(in srgb,var(--accent2) 9%,var(--panel));stroke:var(--accent2);stroke-width:2}
+.project-process .demo-workpiece-hole{fill:var(--panel);stroke:var(--accent2);stroke-width:1.4}
+.project-process .demo-caliper-slider{animation:caliper-close 7s ease-in-out infinite}
+.project-process .demo-measure-value,.project-process .demo-measure-contact{animation:caliper-result 7s linear infinite}
+.project-process .demo-measure-wait{animation:caliper-wait 7s linear infinite}
+@keyframes caliper-close{0%,14%,100%{transform:translateX(70px)}44%,84%{transform:translateX(0)}}
+@keyframes caliper-result{0%,44%,84%,100%{opacity:0}45%,83%{opacity:1}}
+@keyframes caliper-wait{0%,43%,85%,100%{opacity:1}44%,84%{opacity:0}}
+/* Warm character details are limited to the game's own mascot. */
+.project-process .demo-carrot-body{stroke:#d8a070;stroke-width:2.4;fill:color-mix(in srgb,#c98b4d 14%,var(--panel))}
+.project-process .demo-carrot-leaves{stroke:var(--spec-jade);stroke-width:2;fill:color-mix(in srgb,var(--spec-jade) 14%,var(--panel))}
+.project-process .demo-carrot-eyes{fill:var(--ink);stroke:none;transform-origin:137px 131px;animation:carrot-blink 4.8s ease-in-out infinite}
+.project-process .demo-carrot-eyes .demo-carrot-glint{fill:var(--panel)}
+.project-process .demo-carrot-face{stroke:var(--ink);stroke-width:1.7}
+.project-process .demo-carrot-cheek{fill:#d9a18e;fill-opacity:.55;stroke:none}
+.project-process .demo-carrot-limbs{stroke:#d8a070;stroke-width:2.5}
+.project-process .demo-obstacle{fill:var(--panel);stroke:var(--muted);stroke-width:1.5}
+.project-process .demo-carrot-runner{animation:carrot-escape 6s linear infinite}
+.project-process .demo-carrot-leg{transform-origin:137px 188px;animation:carrot-stride .42s ease-in-out infinite alternate}
+.project-process .demo-carrot-leg-b{animation-delay:-.42s}
+@keyframes carrot-blink{0%,42%,48%,100%{transform:scaleY(1)}45%{transform:scaleY(.12)}}
+@keyframes carrot-stride{from{transform:rotate(-13deg)}to{transform:rotate(13deg)}}
+@keyframes carrot-escape{0%{transform:translate(0,0);opacity:0}7%{transform:translate(10px,0);opacity:1}24%{transform:translate(55px,0)}46%{transform:translate(148px,-62px)}53%{transform:translate(174px,-57px)}68%{transform:translate(220px,0)}87%{transform:translate(264px,0);opacity:1}96%,100%{transform:translate(280px,0);opacity:0}}
+#theme:checked ~ .page .project-process .demo-carrot-body{stroke:#a76632;fill:#fbf0df}
+#theme:checked ~ .page .project-process .demo-carrot-leaves{stroke:#427b61;fill:#edf4e9}
+#theme:checked ~ .page .project-process .demo-carrot-limbs{stroke:#a76632}
+@media(prefers-reduced-motion:reduce){.project-process .demo-measure-wait{display:none}.project-process .demo-measure-value,.project-process .demo-measure-contact,.project-process .demo-carrot-runner{opacity:1}}
