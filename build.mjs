@@ -19,7 +19,8 @@ const minor = products.filter(w => !w.featured);
 const arrow = '<svg viewBox="0 0 16 16" width="15" height="15" fill="none" aria-hidden="true"><path d="M3.5 12.5 12 4M5.5 4H12v6.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 const STATUS = { live: '已上线', dev: '开发中', open: '开源' };
 const status = w => `<span class="status status--${w.status === 'live' ? 'live' : w.status === 'open' ? 'open' : 'neutral'}"><span class="status__dot"></span>${esc(STATUS[w.status] ?? w.status)}</span>`;
-const links = w => w.links?.length ? `<div class="project-links">${w.links.map(l => `<a href="${esc(l.url)}" class="project-link">${esc(l.label)}${arrow}</a>`).join('')}</div>` : '';
+const qrIcon = '<svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 2h4v4H2zM10 2h4v4h-4zM2 10h4v4H2zM10 10h2v2h2v2h-4z"/></svg>';
+const links = w => w.links?.length || w.experience === 'carrot' ? `<div class="project-links">${w.experience === 'carrot' ? `<a href="/qrcode.webp" class="qr-trigger" id="carrot-experience" aria-haspopup="dialog">${qrIcon}扫码体验</a>` : ''}${(w.links ?? []).map(l => `<a href="${esc(l.url)}" class="project-link">${esc(l.label)}${arrow}</a>`).join('')}</div>` : '';
 // Product-specific, deliberately abstract glyphs: no simulated screenshots or invented features.
 const glyphs = {
   read: '<path d="M43 36c19-10 38-6 53 5v82c-15-11-34-15-53-5Zm53 5c16-11 35-15 54-5v82c-19-10-38-6-54 5M96 41v82"/><path class="faint" d="M53 57c13-5 24-3 33 2M53 72c13-5 24-3 33 2M106 59c10-5 22-7 34-2M106 74c10-5 22-7 34-2M53 88c13-5 24-3 33 2"/><path class="accent" d="M43 118c19-10 38-6 53 5 16-11 35-15 54-5"/><circle class="spark" cx="148" cy="27" r="3"/>',
@@ -151,6 +152,7 @@ const html = `<!doctype html>
 
 <script src="/flow.js" defer></script>
 <script src="/ambient.js" defer></script>
+<script src="/qr.js" defer></script>
 </head>
 <body>
 
@@ -217,6 +219,16 @@ ${skills.filter(w => w.featured).map(flagship).join('')}
 </section>
 </main>
 <footer class="footer shell"><span>© ${new Date().getFullYear()} Tealun</span><span>DESIGN / AI / PRODUCTS</span><a href="#top">返回顶部 ↑</a></footer>
+<dialog class="qr-dialog" id="carrot-dialog" aria-labelledby="carrot-title" aria-describedby="carrot-instructions">
+  <div class="qr-dialog-inner">
+    <button type="button" class="qr-close" aria-label="关闭扫码体验" autofocus>×</button>
+    <p class="qr-kicker">CARROT RUN</p>
+    <h2 id="carrot-title">萝卜逃了个逃</h2>
+    <div class="qr-frame"><span class="qr-corner qr-corner--tl"></span><span class="qr-corner qr-corner--tr"></span><span class="qr-corner qr-corner--bl"></span><span class="qr-corner qr-corner--br"></span><img src="/qrcode.webp" width="430" height="430" alt="萝卜逃了个逃微信小游戏小程序码"></div>
+    <p id="carrot-instructions">微信扫一扫，即刻体验</p>
+    <a class="project-link qr-original" href="/qrcode.webp" target="_blank" rel="noopener">查看原始小程序码 ${arrow}</a>
+  </div>
+</dialog>
 </div>
 </body>
 </html>`;

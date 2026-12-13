@@ -111,3 +111,28 @@ for(const icon of animatedIcons){
 }
 assert(css.includes('@keyframes icon-breathe')&&css.includes('@keyframes line-breathe')&&css.includes('.project-symbol .icon-signals{display:none}'));
 console.log('PASS: six illustrated projects, 19 native path-following signals and aligned luminous trails, breathing lines, reduced-motion fallback');
+
+// Carrot Run: live status, a single accessible experience link and original code bytes.
+const carrot = json.works.find(w=>w.name==='萝卜逃了个逃');
+assert.equal(carrot.status,'live');
+assert.equal(carrot.experience,'carrot');
+assert.equal((html.match(/id="carrot-experience"/g)||[]).length,1);
+assert(html.includes('href="/qrcode.webp" class="qr-trigger"'));
+assert(html.includes('id="carrot-dialog" aria-labelledby="carrot-title"'));
+assert(html.includes('<script src="/qr.js" defer></script>'));
+assert.deepEqual(readFileSync('src/qrcode.webp'),readFileSync('dist/qrcode.webp'));
+const triggerEvents={}, dialogEvents={}, closeEvents={};
+let focused=false;
+const qrTrigger={addEventListener(k,f){triggerEvents[k]=f},focus(){focused=true}};
+const qrClose={addEventListener(k,f){closeEvents[k]=f}};
+const qrDialog={open:false,showModal(){this.open=true},close(){this.open=false;dialogEvents.close()},querySelector(){return qrClose},addEventListener(k,f){dialogEvents[k]=f},getBoundingClientRect(){return {left:10,right:300,top:10,bottom:500}}};
+vm.runInNewContext(readFileSync('dist/qr.js','utf8'),{document:{getElementById(id){return id==='carrot-experience'?qrTrigger:qrDialog}}});
+let prevented=false;
+triggerEvents.click({preventDefault(){prevented=true}});
+assert(prevented && qrDialog.open);
+closeEvents.click();
+assert(!qrDialog.open && focused);
+triggerEvents.click({preventDefault(){}});
+dialogEvents.click({target:qrDialog,clientX:5,clientY:5});
+assert(!qrDialog.open);
+console.log('PASS: live Carrot Run, original-code asset, modal open/close, backdrop dismissal and focus return');

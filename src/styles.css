@@ -121,3 +121,20 @@
 @media(min-width:761px){.method-intro h2{font-size:clamp(30px,3.85vw,51px);white-space:nowrap}}
 @media(max-width:760px){.hero-intro{max-width:88%;line-height:1.85}.hero::before{background:radial-gradient(ellipse at 50% 45%,#171615f5 0%,#171615ce 35%,#17161552 70%),linear-gradient(transparent 55%,var(--bg) 100%)}}
 .theme-check{top:0;left:0}
+
+/* The original WeChat code is unmodified; pixel styling lives outside its white scanning area. */
+.qr-trigger{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:8px 14px;border:1px solid var(--accent);color:var(--accent2);font-size:13px;font-weight:600;box-shadow:3px 3px 0 var(--line);transition:background .2s,color .2s,transform .2s}
+.qr-trigger:hover{background:var(--accent);color:var(--bg);transform:translate(-1px,-1px)}
+.qr-dialog{width:min(390px,calc(100% - 32px));max-height:calc(100% - 32px);padding:0;border:1px solid var(--accent);background:var(--panel);color:var(--ink);box-shadow:5px 5px 0 var(--accent),0 18px 80px #0006;overflow:auto}
+.qr-dialog::backdrop{background:#0b0908bd;backdrop-filter:blur(7px)}
+.qr-dialog-inner{position:relative;padding:34px 24px 25px;text-align:center}
+.qr-close{position:absolute;right:8px;top:8px;width:44px;height:44px;display:grid;place-items:center;background:transparent;color:var(--ink);border:0;font:26px/1 sans-serif;cursor:pointer}
+.qr-close:focus-visible{outline:2px solid var(--accent);outline-offset:-4px}
+.qr-kicker{font:15px/1.4 "Tealun Matrix",monospace;color:var(--accent);letter-spacing:.09em}
+.qr-dialog h2{margin:7px 0 25px;font-size:26px}
+.qr-frame{position:relative;max-width:272px;margin:0 auto 22px;padding:12px;background:var(--panel);border:1px dashed var(--line)}
+.qr-frame img{width:100%;height:auto;display:block;background:#fff;padding:8px;box-sizing:border-box}
+.qr-corner{position:absolute;width:24px;height:24px;background:var(--accent);clip-path:polygon(0 0,100% 0,100% 20%,40% 20%,40% 40%,20% 40%,20% 100%,0 100%);pointer-events:none}
+.qr-corner--tl{left:-3px;top:-3px}.qr-corner--tr{right:-3px;top:-3px;transform:rotate(90deg)}.qr-corner--bl{left:-3px;bottom:-3px;transform:rotate(-90deg)}.qr-corner--br{right:-3px;bottom:-3px;transform:rotate(180deg)}
+#carrot-instructions{font-size:14px;color:var(--ink);margin-bottom:4px}.qr-original{justify-content:center;min-height:44px}
+html:has(.qr-dialog[open]){overflow:hidden}
