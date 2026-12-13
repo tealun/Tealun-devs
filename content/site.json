@@ -282,19 +282,6 @@
       ]
     },
     {
-      "name": "Document Illustrator",
-      "subtitle": "AI 文档配图技能",
-      "group": "skills",
-      "status": "open",
-      "what": "理解文章与文档的主题，规划并生成具有明确表达目的的封面与配图。",
-      "links": [
-        {
-          "label": "在 GitHub 查看",
-          "url": "https://github.com/tealun/Document-illustrator-skill"
-        }
-      ]
-    },
-    {
       "name": "Manufacturing Tech Article",
       "subtitle": "制造业技术写作技能",
       "group": "skills",

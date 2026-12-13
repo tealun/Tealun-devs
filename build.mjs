@@ -1,4 +1,12 @@
 import { readFileSync, writeFileSync, mkdirSync, rmSync, cpSync, readdirSync } from 'node:fs';
+import { createHash } from 'node:crypto';
+
+function assetUrl(file) {
+  const version = createHash('sha256').update(readFileSync(`src/${file}`)).digest('hex').slice(0, 12);
+  return `/${file}?v=${version}`;
+}
+
+const favicon = assetUrl('favicon.svg');
 
 const site = JSON.parse(readFileSync('content/site.json', 'utf8'));
 const p = site.person;
@@ -157,13 +165,13 @@ const html = `<!doctype html>
 <meta name="twitter:description" content="以 AI 为助力，让灵感持续落地。">
 <meta name="twitter:image" content="https://dev.tealun.com/og-card.svg">
 <meta name="theme-color" content="#171615">
-<link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/styles.css">
+<link rel="icon" href="${favicon}" type="image/svg+xml">
+<link rel="stylesheet" href="${assetUrl('styles.css')}">
 
-<script src="/lang.js" defer></script>
-<script src="/flow.js" defer></script>
-<script src="/ambient.js" defer></script>
-<script src="/qr.js" defer></script>
+<script src="${assetUrl('lang.js')}" defer></script>
+<script src="${assetUrl('flow.js')}" defer></script>
+<script src="${assetUrl('ambient.js')}" defer></script>
+<script src="${assetUrl('qr.js')}" defer></script>
 </head>
 <body>
 
@@ -171,7 +179,7 @@ const html = `<!doctype html>
 <input class="theme-check" type="checkbox" id="theme" role="switch" aria-label="浅色模式" autocomplete="off">
 <div class="page">
 <header class="site-header"><div class="shell nav">
-<a class="wordmark" href="#top" aria-label="Tealun 首页"><span class="brand-mark brand-logo" aria-hidden="true"><img src="/favicon.svg" alt="" width="24" height="24"></span><span>tealun<span class="brand-period"> / devs</span></span></a>
+<a class="wordmark" href="#top" aria-label="Tealun 首页"><span class="brand-mark brand-logo" aria-hidden="true"><img src="${favicon}" alt="" width="24" height="24"></span><span>tealun<span class="brand-period"> / devs</span></span></a>
 <nav aria-label="主要导航"><a href="#method">方法</a><a href="#works">产品</a><a href="#tools">工具</a><a href="#skills">技能</a><a href="#about">关于</a></nav>
 <div class="nav-end">
 <a class="lang-switch" href="/en/" aria-label="Switch to English">EN</a>
@@ -184,8 +192,8 @@ const html = `<!doctype html>
 <section class="hero" aria-labelledby="hero-title">
 <canvas id="ambient" aria-hidden="true"></canvas>
 <div class="hero-copper" aria-hidden="true">
-<picture class="copper-frame copper-frame--a"><source media="(max-width: 760px)" srcset="/copper-mobile-a.png"><img src="/copper-desktop-a.png" alt="" width="1440" height="844" fetchpriority="high"></picture>
-<picture class="copper-frame copper-frame--b"><source media="(max-width: 760px)" srcset="/copper-mobile-b.png"><img src="/copper-desktop-b.png" alt="" width="1440" height="844"></picture>
+<picture class="copper-frame copper-frame--a"><source media="(max-width: 760px)" srcset="${assetUrl('copper-mobile-a.png')}"><img src="${assetUrl('copper-desktop-a.png')}" alt="" width="1440" height="844" fetchpriority="high"></picture>
+<picture class="copper-frame copper-frame--b"><source media="(max-width: 760px)" srcset="${assetUrl('copper-mobile-b.png')}"><img src="${assetUrl('copper-desktop-b.png')}" alt="" width="1440" height="844"></picture>
 </div>
 <div class="hero-inner shell">
 <div class="hero-content"><p class="eyebrow hero-eyebrow"><span class="signal-dot"></span>${esc(p.eyebrow)}</p>
