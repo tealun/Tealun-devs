@@ -7,6 +7,7 @@ function assetUrl(file) {
 }
 
 const favicon = assetUrl('favicon.svg');
+const shareImage = `https://dev.tealun.com${assetUrl('og-card.png')}`;
 
 const site = JSON.parse(readFileSync('content/site.json', 'utf8'));
 const p = site.person;
@@ -153,7 +154,11 @@ const html = `<!doctype html>
 <meta property="og:description" content="以 AI 为助力，让灵感持续落地。Tealun 的产品、开源工具与 AI 技能作品集。">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://dev.tealun.com/">
-<meta property="og:image" content="https://dev.tealun.com/og-card.svg">
+<meta property="og:image" content="${shareImage}">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Tealun Devs">
 <meta property="og:site_name" content="Tealun Devs">
 <link rel="canonical" href="https://dev.tealun.com/">
 <link rel="alternate" hreflang="zh-CN" href="https://dev.tealun.com/">
@@ -163,7 +168,8 @@ const html = `<!doctype html>
 <meta name="twitter:site" content="@TealunDu">
 <meta name="twitter:title" content="Tealun Devs｜AI 独立开发者">
 <meta name="twitter:description" content="以 AI 为助力，让灵感持续落地。">
-<meta name="twitter:image" content="https://dev.tealun.com/og-card.svg">
+<meta name="twitter:image" content="${shareImage}">
+<meta name="twitter:image:alt" content="Tealun Devs">
 <meta name="theme-color" content="#171615">
 <link rel="icon" href="${favicon}" type="image/svg+xml">
 <link rel="stylesheet" href="${assetUrl('styles.css')}">
