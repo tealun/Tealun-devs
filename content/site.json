@@ -4,10 +4,10 @@
     "alias": "摆渡人",
     "eyebrow": "独立创造 · AI 驱动",
     "lead": [
-      "以 AI 为起点，",
-      "把灵感做成产品。"
+      "以AI为助力",
+      "让灵感持续落地"
     ],
-    "intro": "设计师、独立开发者 Tealun。用 AI 探索新的创造方式，从日常灵感出发，做真正可以使用的产品。",
+    "intro": "我是 Tealun，品牌设计师、AI 独立开发者。借助 AI 辅助编程与 Vibe Coding，把日常灵感变成真正可用的产品、工具和技能。",
     "about": [
       "我习惯从真实问题出发：设计、内容、工作流，或那些本来可以做得更好的日常体验。AI 让我能够跨越技能之间的边界，也让我有机会亲手完成从灵感到产品的全过程。",
       "这个作品集记录的不只是我做了什么，也记录着我如何用 AI 建立一套持续创造、验证与改进的工作方式。"
@@ -34,7 +34,7 @@
   "dataAsOf": "2026 年 12 月",
   "works": [
     {
-      "name": "沫读",
+      "name": "沫读英语学习",
       "subtitle": "Moread · 英语精读",
       "group": "products",
       "status": "live",
@@ -50,7 +50,7 @@
       "highlight": "25 分钟 × 7 天"
     },
     {
-      "name": "Tiko.day",
+      "name": "Tiko.day 恰时",
       "subtitle": "AI 日程与任务管理",
       "group": "products",
       "status": "live",
@@ -67,7 +67,7 @@
     },
     {
       "name": "Kelibron",
-      "subtitle": "三维精密测量实训室",
+      "subtitle": "精密测量3D实训室",
       "group": "products",
       "status": "live",
       "what": "在浏览器中使用三维量具，学习真实的测量操作与读数规则。让精密测量知识变得可交互、可练习。",
@@ -224,19 +224,6 @@
       ]
     },
     {
-      "name": "Tchat",
-      "subtitle": "微信公众号管理系统",
-      "group": "tools",
-      "status": "已归档",
-      "what": "早期 PHP 开发实践，为微信公众号提供回复、菜单、活动与内容管理。",
-      "links": [
-        {
-          "label": "在 GitHub 查看",
-          "url": "https://github.com/tealun/Tchat"
-        }
-      ]
-    },
-    {
       "name": "Tealun Dev PDCA",
       "subtitle": "AI 开发闭环 · 核心方法论",
       "group": "skills",
@@ -325,22 +312,22 @@
     "intro": "不是让 AI 多写代码，而是让它在每个阶段做对事情。",
     "steps": [
       {
-        "name": "想清楚",
+        "name": "想法",
         "skills": "PLAN",
         "text": "把需求、边界与验收条件变成 AI 和人都能理解的规划。"
       },
       {
-        "name": "做出来",
+        "name": "行动",
         "skills": "DO",
         "text": "沿着可执行的契约逐步实现，让每一项功能都有清晰的交付物。"
       },
       {
-        "name": "验明白",
+        "name": "检验",
         "skills": "CHECK",
         "text": "用证据检查功能与风险：没有复现不修复，没有验证不说完成。"
       },
       {
-        "name": "留下方法",
+        "name": "沉淀",
         "skills": "ACT",
         "text": "把真实经验转化为规则、测试与下一次开发的起点。"
       }
