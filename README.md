@@ -34,7 +34,7 @@ node build.mjs
 
 表中的 Variables 也可以放在 Secrets 中。两处都设置时优先使用 Variables。
 
-在服务器安装 `rsync`，将部署公钥加入部署账号的 `~/.ssh/authorized_keys`，并让该账号可写目标目录。
+服务器需要提供 Bash 和 `tar`。将部署公钥加入部署账号的 `~/.ssh/authorized_keys`，并让该账号可写目标目录。
 
 ### 推送前检查
 

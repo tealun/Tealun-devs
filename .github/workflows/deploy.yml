@@ -39,7 +39,7 @@ jobs:
         with:
           name: site
           path: dist/
-      - name: Sync site over SSH
+      - name: Upload site over SSH
         shell: bash
         env:
           GH_TOKEN: ${{ github.token }}
@@ -75,6 +75,17 @@ jobs:
           trap 'rm -rf -- "$ssh_dir"' EXIT
           printf '%s\n' "$DEPLOY_SSH_KEY" | tr -d '\r' > "$ssh_dir/key"
 
-          rsync -azs --delay-updates \
-            -e "ssh -p $DEPLOY_PORT -i '$ssh_dir/key' -o StrictHostKeyChecking=accept-new -o BatchMode=yes -o IdentitiesOnly=yes" \
-            -- dist/ "$DEPLOY_USER@$DEPLOY_HOST:${DEPLOY_PATH%/}/"
+          remote_script='
+            set -eu
+            target=$1
+            mkdir -p -- "$target"
+            staging=$(mktemp -d "$target/.deploy.XXXXXX")
+            trap "rm -rf -- \"$staging\"" EXIT
+            tar -xzf - -C "$staging"
+            cp -R -- "$staging/." "$target/"
+          '
+          printf -v remote_command 'bash -c %q bash %q' "$remote_script" "$DEPLOY_PATH"
+          tar -czf - -C dist . |
+            ssh -p "$DEPLOY_PORT" -i "$ssh_dir/key" \
+              -o StrictHostKeyChecking=accept-new -o BatchMode=yes -o IdentitiesOnly=yes \
+              -- "$DEPLOY_USER@$DEPLOY_HOST" "$remote_command"
