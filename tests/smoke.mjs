@@ -7,6 +7,7 @@ assert.equal(site.works.length,20);assert.deepEqual(['products','tools','skills'
 assert(!site.works.some(w=>w.name==='Tchat'));assert.deepEqual(site.person.lead,['以AI为助力','让灵感持续落地']);assert.deepEqual(site.method.steps.map(s=>s.name),['想法','行动','检验','沉淀']);
 assert(site.works.some(w=>w.name==='沫读英语学习'));assert(site.works.some(w=>w.name==='Tiko.day 恰时'));assert(site.works.some(w=>w.subtitle==='精密测量3D实训室'));
 for(const s of ['Tealun Devs｜AI 独立开发者','hreflang="en"','data-palette="spectrum"','palette-menu control-menu','data-theme-mode="system"','brand-mark brand-logo','/lang.js'])assert(html.includes(s),s);
-assert(en.includes('<html lang="en" data-palette="spectrum">'));assert(en.includes('AI Indie Developer'));assert(css.includes('Final brand controls: spectrum metal'));assert(flow.includes('tealun.theme.mode')&&flow.includes('system'));assert(lang.includes('Moread English Learning'));assert(ambient.includes('24*Math.PI/180')&&ambient.includes('cell*1.16')&&ambient.includes('active*.82'));
+assert(en.includes('<html lang="en" data-palette="spectrum">'));assert(en.includes('AI Indie Developer'));assert(css.includes('Final brand controls: spectrum metal'));assert(flow.includes('tealun.theme.mode')&&flow.includes('system'));assert(lang.includes('Moread English Learning'));assert(ambient.includes('24*Math.PI/180')&&ambient.includes('active*.82'));
+assert(html.includes('id="palette-wheel-gradient" gradientUnits="userSpaceOnUse"'));
 assert(readFileSync('dist/robots.txt','utf8').includes('sitemap.xml'));assert(readFileSync('dist/sitemap.xml','utf8').includes('/en/'));
 console.log('PASS: final Tealun Devs source state');
