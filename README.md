@@ -18,6 +18,34 @@ node build.mjs
 
 生成 `dist/` 后，通过本地 HTTP 服务器查看；部署时将完整 `dist/` 上传到现有站点根目录。自有 Nginx 服务器须同步同源脚本 CSP，不能继续使用旧版 `script-src 'none'`。像素字形由原创字体文件本地提供（生成脚本 scripts/make-pixel-font.py 可选运行）；不需要外部字体、API 或运行时依赖。
 
+### GitHub Actions 自动部署
+
+每次推送提交都会触发 GitHub Actions，构建 `dist/` 并运行冒烟测试。`main` 的最新提交通过检查后，工作流通过 SSH 将 `dist/` 的内容同步到服务器指定目录。同步会覆盖同名文件并保留服务器上的其他文件。
+
+在仓库的 **Settings → Secrets and variables → Actions** 中添加以下配置。
+
+| 类型 | 名称 | 值 |
+| --- | --- | --- |
+| Variable | `DEPLOY_HOST` | 服务器域名或 IP |
+| Variable | `DEPLOY_USER` | SSH 部署账号 |
+| Variable | `DEPLOY_PORT` | SSH 端口，默认 `22` |
+| Variable | `DEPLOY_PATH` | 站点目录的绝对路径，例如 `/var/www/dev.tealun.com` |
+| Secret | `DEPLOY_SSH_KEY` | 部署账号使用的无密码 SSH 私钥全文 |
+
+表中的 Variables 也可以放在 Secrets 中。两处都设置时优先使用 Variables。
+
+在服务器安装 `rsync`，将部署公钥加入部署账号的 `~/.ssh/authorized_keys`，并让该账号可写目标目录。
+
+### 推送前检查
+
+本地安装 Node.js（CI 使用 24），然后在每个克隆中启用 Git 钩子。
+
+```bash
+git config --local core.hooksPath .githooks
+```
+
+`git push` 传输提交前，钩子会在临时目录构建实际要推送的提交并运行 `node tests/smoke.mjs`，检查失败会阻止推送。GitHub 收到推送后运行云端工作流。
+
 ## 作品字段
 
 `name`、`group`（products / tools / skills）、`status`、`what` 为必需字段；`subtitle`、`links`、`featured`、`visual`、`highlight`、`code` 为可选字段。上线状态仅在有可靠依据时标记；私有项目不提供私有仓库入口。更新作品资料后同步 `dataAsOf`。
