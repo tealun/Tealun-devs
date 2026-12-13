@@ -217,15 +217,10 @@ html[data-palette="copper"] #theme:checked ~ .page .project-demo{--accent:#98502
 .project-process .demo-carrot-eyes .demo-carrot-glint{fill:var(--panel)}
 .project-process .demo-carrot-face{stroke:var(--ink);stroke-width:1.7}
 .project-process .demo-carrot-cheek{fill:#d9a18e;fill-opacity:.55;stroke:none}
-.project-process .demo-carrot-limbs{stroke:#d8a070;stroke-width:2.5}
 .project-process .demo-obstacle{fill:var(--panel);stroke:var(--muted);stroke-width:1.5}
 .project-process .demo-carrot-runner{animation:carrot-escape 6s linear infinite}
-.project-process .demo-carrot-leg{transform-origin:137px 188px;animation:carrot-stride .42s ease-in-out infinite alternate}
-.project-process .demo-carrot-leg-b{animation-delay:-.42s}
 @keyframes carrot-blink{0%,42%,48%,100%{transform:scaleY(1)}45%{transform:scaleY(.12)}}
-@keyframes carrot-stride{from{transform:rotate(-13deg)}to{transform:rotate(13deg)}}
 @keyframes carrot-escape{0%{transform:translate(0,0);opacity:0}7%{transform:translate(10px,0);opacity:1}24%{transform:translate(55px,0)}46%{transform:translate(148px,-62px)}53%{transform:translate(174px,-57px)}68%{transform:translate(220px,0)}87%{transform:translate(264px,0);opacity:1}96%,100%{transform:translate(280px,0);opacity:0}}
 #theme:checked ~ .page .project-process .demo-carrot-body{stroke:#a76632;fill:#fbf0df}
 #theme:checked ~ .page .project-process .demo-carrot-leaves{stroke:#427b61;fill:#edf4e9}
-#theme:checked ~ .page .project-process .demo-carrot-limbs{stroke:#a76632}
 @media(prefers-reduced-motion:reduce){.project-process .demo-measure-wait{display:none}.project-process .demo-measure-value,.project-process .demo-measure-contact,.project-process .demo-carrot-runner{opacity:1}}

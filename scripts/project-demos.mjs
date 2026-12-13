@@ -36,8 +36,12 @@ const scenes = {
   measure: (l) => {
     // Outer faces stop at x=112 and x=214: exactly tangent to the 102-unit workpiece.
     const ticks = Array.from({ length: 29 }, (_, i) => path(`M${94 + i * 11} 83v${i % 5 === 0 ? 12 : 6}`, 'demo-caliper-tick')).join('');
-    const fixedJaw = path('M66 96H92V137L112 151V223H96L66 184ZM84 82V48L96 36V82', 'demo-caliper-metal');
-    const movingJaw = path('M214 108H240V184L224 223H214ZM214 68V37L226 49V68', 'demo-caliper-metal');
+    // Standard outside-jaw profile checked against the manufacturer's E12047 dimension drawing (p. 7):
+    // the inner measuring faces stay straight; only the outer backs taper toward the tips.
+    const fixedJaw = path('M82 98H112V223H105L97 211L82 135Z', 'demo-caliper-metal demo-caliper-outer-jaw') +
+      path('M84 82V48L96 36V82', 'demo-caliper-metal');
+    const movingJaw = path('M214 118H244V135L229 211L221 223H214Z', 'demo-caliper-metal demo-caliper-outer-jaw') +
+      path('M214 68V37L226 49V68', 'demo-caliper-metal');
     const display = rect(188, 66, 100, 52, 'demo-caliper-metal', 7) + rect(199, 76, 78, 29, 'demo-caliper-screen', 3) +
       group(text(238, 97, '--.--', 'demo-mono'), 'demo-measure-wait') +
       group(text(238, 97, '24.80', 'demo-mono'), 'demo-measure-value') +
@@ -77,14 +81,11 @@ const scenes = {
     const body = path('M110 125Q110 107 137 107Q164 107 164 125V138Q164 151 150 153H124Q110 151 110 138ZM121 155H153V164Q153 174 143 175H131Q121 174 121 164ZM129 178H145V182Q145 189 137 193Q129 189 129 182Z', 'demo-carrot-body');
     const eyes = '<g class="demo-carrot-eyes"><ellipse cx="126" cy="131" rx="5.5" ry="8"/><ellipse cx="148" cy="131" rx="5.5" ry="8"/>' + circle(127.5, 128, 1.7, 'demo-carrot-glint') + circle(149.5, 128, 1.7, 'demo-carrot-glint') + '</g>';
     const face = eyes + path('M132 143q5 5 10 0M121 117q5-3 9 0m13 0q5-3 9 0', 'demo-carrot-face') + circle(118, 141, 3, 'demo-carrot-cheek') + circle(156, 141, 3, 'demo-carrot-cheek');
-    const limbs = path('M110 136q-10-5-15 5m69-7q8-6 15-2', 'demo-carrot-limbs') +
-      group(path('M131 188l-10 13h-9', 'demo-carrot-limbs'), 'demo-carrot-leg demo-carrot-leg-a') +
-      group(path('M145 188l9 13h10', 'demo-carrot-limbs'), 'demo-carrot-leg demo-carrot-leg-b');
     return path('M29 205h421', 'demo-wire') + rect(277, 173, 33, 32, 'demo-obstacle', 4) +
       path('M285 180h17m-17 8h10', 'demo-faint') +
       path('M64 146h27m-36 16h34', 'demo-wire') +
       wire('M184 165Q270 40 356 165', 0, 6) +
-      group(leaves + limbs + body + face, 'demo-carrot-runner') +
+      group('<g transform="translate(0 12)">' + leaves + body + face + '</g>', 'demo-carrot-runner') +
       text(97, 263, l[0]) + text(252, 263, l[1]) + text(397, 263, l[2]);
   },
   table: (l) => {

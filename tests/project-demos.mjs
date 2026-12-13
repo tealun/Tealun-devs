@@ -48,8 +48,13 @@ export function checkProjectDemos() {
   assert(measurement.includes('cx="163" cy="184" r="51"'), 'Workpiece is tangent to fixed x=112 and closed sliding x=214 jaws');
   assert(css.includes('@keyframes caliper-close') && css.includes('44%,84%{transform:translateX(0)}'));
   assert(css.includes('@keyframes caliper-result{0%,44%,84%,100%{opacity:0}45%,83%{opacity:1}}'), 'Reading appears only during the closed-jaw interval');
+  assert(measurement.includes('M82 98H112V223H105L97 211L82 135Z'), 'Fixed outer jaw has a straight inner measuring face; taper stays on the back');
+  assert(measurement.includes('M214 118H244V135L229 211L221 223H214Z'), 'Moving outer jaw has an opposing straight inner measuring face');
   const carrot = renderProjectDemo(site.works.find(w => w.demo.kind === 'carrot'));
-  for (const part of ['demo-carrot-body', 'demo-carrot-leaves', 'demo-carrot-eyes', 'demo-carrot-face', 'demo-carrot-leg']) assert(carrot.includes(part), `Missing mascot detail: ${part}`);
+  for (const part of ['demo-carrot-body', 'demo-carrot-leaves', 'demo-carrot-eyes', 'demo-carrot-face']) assert(carrot.includes(part), `Missing mascot detail: ${part}`);
+  assert(!carrot.includes('demo-carrot-limbs') && !carrot.includes('demo-carrot-leg'), 'The original carrot character has no arms or legs');
+  assert(!css.includes('carrot-stride'), 'No leftover walking animation for a limbless character');
+  assert(carrot.includes('transform="translate(0 12)"'), 'The root, not feet, rests on the ground');
   assert(!carrot.includes('demo-runner"'), 'Do not restore the rejected triangle mascot');
   assert(css.includes('.demo-measure-wait{display:none}'), 'Reduced motion keeps the final measurement readable');
 
