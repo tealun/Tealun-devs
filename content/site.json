@@ -47,7 +47,34 @@
       ],
       "featured": true,
       "visual": "read",
-      "highlight": "25 分钟 × 7 天"
+      "highlight": "25 分钟 × 7 天",
+      "demo": {
+        "kind": "read",
+        "zh": {
+          "labels": [
+            "一篇文章",
+            "理解与输出",
+            "读懂词句",
+            "精读思考",
+            "复述输出",
+            "每天 25 分钟 · 持续七天"
+          ],
+          "summary": "同一篇文章，每天投入 25 分钟，沿七天进度精读、思考并形成输出。",
+          "title": "沫读英语学习"
+        },
+        "en": {
+          "labels": [
+            "One article",
+            "Understand",
+            "Read & learn",
+            "Read deeply",
+            "Put into words",
+            "25 minutes a day · seven days"
+          ],
+          "summary": "Spend 25 minutes a day on one article, progressing through seven days of close reading, reflection and output.",
+          "title": "Moread English Learning"
+        }
+      }
     },
     {
       "name": "Tiko.day 恰时",
@@ -63,7 +90,32 @@
       ],
       "featured": true,
       "visual": "time",
-      "highlight": "Google 日历与任务同步"
+      "highlight": "Google 日历与任务同步",
+      "demo": {
+        "kind": "time",
+        "zh": {
+          "labels": [
+            "一句计划",
+            "日程",
+            "任务",
+            "笔记",
+            "时间安排"
+          ],
+          "summary": "自然语言计划连接日程、任务与笔记：日程进入时间安排，任务逐步完成，相关笔记保留在同一工作流。",
+          "title": "Tiko.day 恰时"
+        },
+        "en": {
+          "labels": [
+            "One plan",
+            "Calendar",
+            "Tasks",
+            "Notes",
+            "Schedule"
+          ],
+          "summary": "A natural-language plan connects calendar events, tasks and notes: schedule events, complete tasks and keep related notes in the workflow.",
+          "title": "Tiko.day"
+        }
+      }
     },
     {
       "name": "Kelibron",
@@ -83,7 +135,28 @@
       ],
       "featured": true,
       "visual": "measure",
-      "highlight": "交互式测量仿真"
+      "highlight": "交互式测量仿真",
+      "demo": {
+        "kind": "measure",
+        "zh": {
+          "labels": [
+            "操作量具",
+            "贴合工件",
+            "练习读数"
+          ],
+          "summary": "移动三维量具，让量爪贴合工件，再练习读取测量结果。图中读数仅为流程示意。",
+          "title": "Kelibron"
+        },
+        "en": {
+          "labels": [
+            "Move tool",
+            "Fit object",
+            "Read scale"
+          ],
+          "summary": "Move the 3D measuring tool, fit its jaws to the object and practice reading the scale. The displayed number is illustrative.",
+          "title": "Kelibron"
+        }
+      }
     },
     {
       "name": "Foodoot",
@@ -99,7 +172,30 @@
       ],
       "featured": true,
       "visual": "food",
-      "highlight": "主体保真 / 摄影风格"
+      "highlight": "主体保真 / 摄影风格",
+      "demo": {
+        "kind": "food",
+        "zh": {
+          "labels": [
+            "随手拍",
+            "摄影风格",
+            "专业呈现",
+            "菜品与餐具保持不变"
+          ],
+          "summary": "保留同一道菜与餐具，通过摄影风格转换，将随手拍整理为统一的专业呈现。",
+          "title": "Foodoot"
+        },
+        "en": {
+          "labels": [
+            "Casual photo",
+            "Photo style",
+            "Styled image",
+            "Keep the same dish and tableware"
+          ],
+          "summary": "Keep the same dish and tableware while turning a casual photo into a consistent professional presentation.",
+          "title": "Foodoot"
+        }
+      }
     },
     {
       "name": "BaZiArc",
@@ -115,7 +211,28 @@
       ],
       "featured": true,
       "visual": "bazi",
-      "highlight": "结构化命盘与报告"
+      "highlight": "结构化命盘与报告",
+      "demo": {
+        "kind": "bazi",
+        "zh": {
+          "labels": [
+            "出生信息",
+            "四柱排盘",
+            "文化解读"
+          ],
+          "summary": "从出生信息到四柱结构，再到传统文化视角的辅助解读。",
+          "title": "BaZiArc"
+        },
+        "en": {
+          "labels": [
+            "Birth details",
+            "Four Pillars",
+            "Interpretation"
+          ],
+          "summary": "Birth details become a Four Pillars chart and an AI-assisted interpretation of a cultural tradition.",
+          "title": "BaZiArc"
+        }
+      }
     },
     {
       "name": "企业名片 SaaS",
@@ -128,7 +245,28 @@
           "label": "在 GitHub 查看",
           "url": "https://github.com/tealun/business-card-saas"
         }
-      ]
+      ],
+      "demo": {
+        "kind": "card",
+        "zh": {
+          "labels": [
+            "员工名片",
+            "客户访问",
+            "访问分析"
+          ],
+          "summary": "员工分享企业电子名片，客户打开访问，企业查看访问与转化分析。",
+          "title": "企业名片 SaaS"
+        },
+        "en": {
+          "labels": [
+            "Share card",
+            "Client visit",
+            "Visit analysis"
+          ],
+          "summary": "An employee shares a digital business card, a customer visits it, and the business reviews visit and conversion analysis.",
+          "title": "Business Card SaaS"
+        }
+      }
     },
     {
       "name": "PDF3DREADER",
@@ -141,7 +279,26 @@
           "label": "在 GitHub 查看",
           "url": "https://github.com/tealun/PDF3DREADER"
         }
-      ]
+      ],
+      "demo": {
+        "kind": "pdf",
+        "zh": {
+          "labels": [
+            "静态目录",
+            "三维翻页"
+          ],
+          "summary": "将静态 PDF 目录转换为可交互的三维翻页阅读体验。",
+          "title": "PDF3DREADER"
+        },
+        "en": {
+          "labels": [
+            "PDF catalog",
+            "3D page turn"
+          ],
+          "summary": "Turn a static PDF catalog into an interactive 3D page-turning reading experience.",
+          "title": "PDF3DREADER"
+        }
+      }
     },
     {
       "name": "萝卜逃了个逃",
@@ -155,14 +312,56 @@
           "label": "相关开发技能 Gamesmith",
           "url": "https://github.com/tealun/gamesmith"
         }
-      ]
+      ],
+      "demo": {
+        "kind": "carrot",
+        "zh": {
+          "labels": [
+            "奔跑",
+            "躲避",
+            "继续逃亡"
+          ],
+          "summary": "胡萝卜向前奔跑，跃过障碍，继续逃亡。此图为玩法概念演示，不是游戏实录。",
+          "title": "萝卜逃了个逃"
+        },
+        "en": {
+          "labels": [
+            "Run",
+            "Dodge",
+            "Keep going"
+          ],
+          "summary": "A carrot runs forward, jumps over an obstacle and keeps escaping. This is a gameplay concept illustration, not game footage.",
+          "title": "Carrot Run"
+        }
+      }
     },
     {
       "name": "PropMaster",
       "subtitle": "InDesign AI 插件",
       "group": "tools",
       "status": "dev",
-      "what": "让 AI 在 InDesign 内理解选区、识别矢量伪表，并将其转为可编辑的原生表格。"
+      "what": "让 AI 在 InDesign 内理解选区、识别矢量伪表，并将其转为可编辑的原生表格。",
+      "demo": {
+        "kind": "table",
+        "zh": {
+          "labels": [
+            "识别选区",
+            "解析结构",
+            "原生表格"
+          ],
+          "summary": "识别 InDesign 中的矢量伪表，解析行列结构，转换为可编辑的原生表格。",
+          "title": "PropMaster"
+        },
+        "en": {
+          "labels": [
+            "Selection",
+            "Parse grid",
+            "Native table"
+          ],
+          "summary": "Recognize a vector pseudo-table in InDesign, parse its rows and columns and convert it into an editable native table.",
+          "title": "PropMaster"
+        }
+      }
     },
     {
       "name": "ArchiveBot",
@@ -175,7 +374,28 @@
           "label": "在 GitHub 查看",
           "url": "https://github.com/tealun/ArchiveBot"
         }
-      ]
+      ],
+      "demo": {
+        "kind": "archive",
+        "zh": {
+          "labels": [
+            "零散资料",
+            "发送归档",
+            "搜索取用"
+          ],
+          "summary": "链接、图片与文档汇入 Telegram 机器人，成为可搜索、可导出的资料库。",
+          "title": "ArchiveBot"
+        },
+        "en": {
+          "labels": [
+            "Loose files",
+            "Send to bot",
+            "Find & reuse"
+          ],
+          "summary": "Links, images and documents flow into a Telegram bot and become a searchable, exportable archive.",
+          "title": "ArchiveBot"
+        }
+      }
     },
     {
       "name": "WriteWithAI",
@@ -188,14 +408,56 @@
           "label": "在 GitHub 查看",
           "url": "https://github.com/tealun/WriteWithAI"
         }
-      ]
+      ],
+      "demo": {
+        "kind": "write",
+        "zh": {
+          "labels": [
+            "选题素材",
+            "组织大纲",
+            "润色成稿"
+          ],
+          "summary": "将选题和素材组织为大纲，再经风格学习与润色形成文章。",
+          "title": "WriteWithAI"
+        },
+        "en": {
+          "labels": [
+            "Sources",
+            "Outline",
+            "Polish draft"
+          ],
+          "summary": "Organize topics and sources into an outline, then develop an article through style learning and polishing.",
+          "title": "WriteWithAI"
+        }
+      }
     },
     {
       "name": "NovelStudio",
       "subtitle": "AI 小说创作系统",
       "group": "tools",
       "status": "dev",
-      "what": "让 AI 协助组织长篇小说的世界观、人物、剧情、章节与多轮审查。"
+      "what": "让 AI 协助组织长篇小说的世界观、人物、剧情、章节与多轮审查。",
+      "demo": {
+        "kind": "novel",
+        "zh": {
+          "labels": [
+            "世界与人物",
+            "组织章节",
+            "审查连贯"
+          ],
+          "summary": "将世界观与人物连接到章节组织，再进行多轮审查。",
+          "title": "NovelStudio"
+        },
+        "en": {
+          "labels": [
+            "World & cast",
+            "Chapters",
+            "Review story"
+          ],
+          "summary": "Connect worldbuilding and characters to chapter planning and multi-round review.",
+          "title": "NovelStudio"
+        }
+      }
     },
     {
       "name": "TeleClient",
@@ -208,7 +470,28 @@
           "label": "在 GitHub 查看",
           "url": "https://github.com/tealun/TelegramGroupMessageForward"
         }
-      ]
+      ],
+      "demo": {
+        "kind": "forward",
+        "zh": {
+          "labels": [
+            "监听消息",
+            "筛选去重",
+            "转发群组"
+          ],
+          "summary": "群组消息经过筛选与去重后，转发到配置的目标群组。",
+          "title": "TeleClient"
+        },
+        "en": {
+          "labels": [
+            "Messages",
+            "Filter repeats",
+            "Forward"
+          ],
+          "summary": "Monitor group messages, filter and deduplicate them, then forward them to configured groups.",
+          "title": "TeleClient"
+        }
+      }
     },
     {
       "name": "moread-content",
@@ -221,7 +504,28 @@
           "label": "在 GitHub 查看",
           "url": "https://github.com/tealun/moread-content"
         }
-      ]
+      ],
+      "demo": {
+        "kind": "lexicon",
+        "zh": {
+          "labels": [
+            "词表资料",
+            "分级整理",
+            "学习内容"
+          ],
+          "summary": "将词典与词表资源整理为分级数据，为英语学习内容提供底座。",
+          "title": "moread-content"
+        },
+        "en": {
+          "labels": [
+            "Word lists",
+            "Graded data",
+            "Learning"
+          ],
+          "summary": "Organize dictionaries and word lists into graded data that supports English-learning content.",
+          "title": "moread-content"
+        }
+      }
     },
     {
       "name": "Tealun Dev PDCA",
@@ -240,7 +544,32 @@
       "code": [
         "/plugin marketplace add tealun/tealun-plugins",
         "/plugin install dev-pdca@tealun"
-      ]
+      ],
+      "demo": {
+        "kind": "loop",
+        "zh": {
+          "labels": [
+            "规划",
+            "执行",
+            "检验",
+            "沉淀",
+            "经验回到下一轮"
+          ],
+          "summary": "规划、执行、检验与经验沉淀构成闭环，积累的经验返回下一轮规划。",
+          "title": "Tealun Dev PDCA"
+        },
+        "en": {
+          "labels": [
+            "Plan",
+            "Build",
+            "Verify",
+            "Learn",
+            "Feed learning into the next cycle"
+          ],
+          "summary": "Planning, implementation, verification and learning form a loop; lessons feed the next planning cycle.",
+          "title": "Tealun Dev PDCA"
+        }
+      }
     },
     {
       "name": "Labsmith",
@@ -253,7 +582,28 @@
           "label": "在 GitHub 查看",
           "url": "https://github.com/tealun/labsmith"
         }
-      ]
+      ],
+      "demo": {
+        "kind": "lab",
+        "zh": {
+          "labels": [
+            "行业规则",
+            "三维实训",
+            "交互验证"
+          ],
+          "summary": "把行业操作与测量规则转化为三维实训，再验证教学逻辑与交互。",
+          "title": "Labsmith"
+        },
+        "en": {
+          "labels": [
+            "Domain rules",
+            "3D practice",
+            "Validate"
+          ],
+          "summary": "Turn domain and measurement rules into 3D training and validate the teaching logic and interaction.",
+          "title": "Labsmith"
+        }
+      }
     },
     {
       "name": "Gamesmith",
@@ -266,7 +616,28 @@
           "label": "在 GitHub 查看",
           "url": "https://github.com/tealun/gamesmith"
         }
-      ]
+      ],
+      "demo": {
+        "kind": "game",
+        "zh": {
+          "labels": [
+            "玩法原型",
+            "关卡制作",
+            "真机验证"
+          ],
+          "summary": "从玩法原型与关卡制作，到真机验证和上线准备。",
+          "title": "Gamesmith"
+        },
+        "en": {
+          "labels": [
+            "Prototype",
+            "Build levels",
+            "Device test"
+          ],
+          "summary": "Move from a gameplay prototype and level creation to device testing and launch preparation.",
+          "title": "Gamesmith"
+        }
+      }
     },
     {
       "name": "Design-to-Dev",
@@ -279,7 +650,28 @@
           "label": "在 GitHub 查看",
           "url": "https://github.com/tealun/design-to-dev"
         }
-      ]
+      ],
+      "demo": {
+        "kind": "design",
+        "zh": {
+          "labels": [
+            "设计构想",
+            "交互规范",
+            "开发原型"
+          ],
+          "summary": "将设计稿或产品构想整理为交互规范与可开发、可交接的原型。",
+          "title": "Design-to-Dev"
+        },
+        "en": {
+          "labels": [
+            "Design idea",
+            "Interaction",
+            "Prototype"
+          ],
+          "summary": "Turn designs or a product idea into interaction specifications and a prototype ready for development and handoff.",
+          "title": "Design-to-Dev"
+        }
+      }
     },
     {
       "name": "Manufacturing Tech Article",
@@ -292,7 +684,28 @@
           "label": "在 GitHub 查看",
           "url": "https://github.com/tealun/manufacturing-tech-article"
         }
-      ]
+      ],
+      "demo": {
+        "kind": "article",
+        "zh": {
+          "labels": [
+            "技术素材",
+            "组织表达",
+            "审核成稿"
+          ],
+          "summary": "整理制造业技术素材与参数，组织准确表达，再审核成稿。",
+          "title": "Manufacturing Tech Article"
+        },
+        "en": {
+          "labels": [
+            "Tech sources",
+            "Structure",
+            "Review"
+          ],
+          "summary": "Organize manufacturing sources and technical parameters, structure precise explanations and review the article.",
+          "title": "Manufacturing Tech Article"
+        }
+      }
     }
   ],
   "method": {

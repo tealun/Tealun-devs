@@ -26,3 +26,7 @@ for (const file of ['ambient.js', 'styles.css', 'favicon.svg', 'copper-desktop-a
 }
 assert(readFileSync('dist/robots.txt','utf8').includes('sitemap.xml'));assert(readFileSync('dist/sitemap.xml','utf8').includes('/en/'));
 console.log('PASS: final Tealun Devs source state');
+
+// Keep project storytelling checks in the existing local/CI entry point.
+const { checkProjectDemos } = await import("./project-demos.mjs");
+checkProjectDemos();

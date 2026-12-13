@@ -1,5 +1,6 @@
 import { readFileSync, writeFileSync, mkdirSync, rmSync, cpSync, readdirSync } from 'node:fs';
 import { createHash } from 'node:crypto';
+import { renderProjectDemo } from './scripts/project-demos.mjs';
 
 function assetUrl(file) {
   const version = createHash('sha256').update(readFileSync(`src/${file}`)).digest('hex').slice(0, 12);
@@ -30,70 +31,13 @@ const STATUS = { live: '已上线', dev: '开发中', open: '开源' };
 const status = w => `<span class="status status--${w.status === 'live' ? 'live' : w.status === 'open' ? 'open' : 'neutral'}"><span class="status__dot"></span>${esc(STATUS[w.status] ?? w.status)}</span>`;
 const qrIcon = '<svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 2h4v4H2zM10 2h4v4h-4zM2 10h4v4H2zM10 10h2v2h2v2h-4z"/></svg>';
 const links = w => w.links?.length || w.experience === 'carrot' ? `<div class="project-links">${w.experience === 'carrot' ? `<a href="/qrcode.webp" class="qr-trigger" id="carrot-experience" aria-haspopup="dialog">${qrIcon}扫码体验</a>` : ''}${(w.links ?? []).map(l => `<a href="${esc(l.url)}" class="project-link">${esc(l.label)}${arrow}</a>`).join('')}</div>` : '';
-// Product-specific, deliberately abstract glyphs: no simulated screenshots or invented features.
-const glyphs = {
-  read: '<path d="M43 36c19-10 38-6 53 5v82c-15-11-34-15-53-5Zm53 5c16-11 35-15 54-5v82c-19-10-38-6-54 5M96 41v82"/><path class="faint" d="M53 57c13-5 24-3 33 2M53 72c13-5 24-3 33 2M106 59c10-5 22-7 34-2M106 74c10-5 22-7 34-2M53 88c13-5 24-3 33 2"/><path class="accent" d="M43 118c19-10 38-6 53 5 16-11 35-15 54-5"/><circle class="spark" cx="148" cy="27" r="3"/>',
-  time: '<rect x="37" y="30" width="116" height="106" rx="17"/><path class="faint" d="M37 57h116M63 23v16M127 23v16M60 78h70M60 96h70M60 114h70"/><path class="accent" d="M64 79h38M85 97h45M60 115h25"/><circle class="spark" cx="114" cy="79" r="3"/>',
-  measure: '<path d="m96 22 57 33v63l-57 33-57-33V55Zm0 0v65m57-32L96 87 39 55m57 32v64"/><path class="faint" d="M29 31v105M23 31h14M23 136h14M29 42h5M29 55h5M29 68h5M29 81h5M29 94h5M29 107h5M29 120h5"/><path class="accent" d="m39 118 57 33 57-33"/><circle class="spark" cx="96" cy="87" r="3"/>',
-  food: '<circle cx="96" cy="84" r="52"/><circle class="faint" cx="96" cy="84" r="39"/><circle class="accent" cx="96" cy="84" r="24"/><path d="M34 53V29h24m76 0h24v24M158 115v24h-24m-76 0H34v-24"/><path class="faint" d="m77 70 20 14 16-23m-6 35 12 5"/><circle class="spark" cx="119" cy="64" r="3"/>',
-  bazi: '<circle cx="96" cy="84" r="57"/><circle class="faint" cx="96" cy="84" r="38"/><path class="faint" d="M96 15v138M27 84h138M47 35l98 98M47 133l98-98"/><rect x="77" y="65" width="38" height="38" rx="8" transform="rotate(45 96 84)"/><path class="accent" d="M96 27A57 57 0 0 1 153 84"/><circle class="spark" cx="153" cy="84" r="3"/>',
-  loop: '<path d="M96 27a57 57 0 1 1-54 38" stroke-linecap="round"/><path class="accent" d="m33 66 9-12 11 12M96 27l-9-10M96 27l-10 9"/><circle class="faint" cx="96" cy="84" r="30"/><path d="M96 54v60M66 84h60"/><circle class="spark" cx="96" cy="54" r="3"/>'
-};
-// Each moving signal follows the exact geometry of the existing illustration.
-const signalRoutes = {
-  read: [
-    ['M43 36c19-10 38-6 53 5v82c-15-11-34-15-53-5Z',6.8,-.8],
-    ['M96 41c16-11 35-15 54-5v82c-19-10-38-6-54 5Z',7.5,-3.6],
-    ['M53 72c13-5 24-3 33 2',2.8,-.9]
-  ],
-  time: [
-    ['M54 30H136A17 17 0 0 1 153 47V119A17 17 0 0 1 136 136H54A17 17 0 0 1 37 119V47A17 17 0 0 1 54 30Z',8.2,-1.1],
-    ['M60 78H130',2.8,-.4],
-    ['M60 96H130',3.1,-1.7],
-    ['M60 114H130',3.4,-2.5]
-  ],
-  measure: [
-    ['M96 22 153 55 153 118 96 151 39 118 39 55Z',8,-1],
-    ['M39 55 96 87 153 55',4,-2],
-    ['M96 22V151',4.8,-.9]
-  ],
-  food: [
-    ['M96 32A52 52 0 1 1 96 136A52 52 0 1 1 96 32Z',7.6,-1.6],
-    ['M96 60A24 24 0 1 1 96 108A24 24 0 1 1 96 60Z',4.8,-2.5],
-    ['M34 53V29h24',3.4,-1.1]
-  ],
-  bazi: [
-    ['M96 27A57 57 0 1 1 96 141A57 57 0 1 1 96 27Z',7.4,-.8],
-    ['M96 46A38 38 0 1 0 96 122A38 38 0 1 0 96 46Z',6.2,-2.3],
-    ['M96 15V153',4.2,-1.8]
-  ],
-  loop: [
-    ['M96 27a57 57 0 1 1-54 38',6.5,-.7],
-    ['M96 54V114',3.3,-1.2],
-    ['M66 84H126',3.8,-2.4]
-  ]
-};
-const routeSignal = ([d,seconds,delay]) => `<g class="icon-signal">
-  <path class="icon-trail" d="${d}" pathLength="100" stroke-dasharray="9 91" stroke-dashoffset="9" opacity="0">
-  <animate attributeName="stroke-dashoffset" from="9" to="-91" dur="${seconds}s" begin="${delay}s" repeatCount="indefinite"/>
-  <animate attributeName="opacity" values="0;.85;.85;0" keyTimes="0;.08;.9;1" dur="${seconds}s" begin="${delay}s" repeatCount="indefinite"/>
-  </path>
-  <g class="icon-packet" opacity="0">
-    <circle class="icon-packet-halo" r="6.6"/><circle class="icon-packet-core" r="2.7"/>
-    <animateMotion path="${d}" dur="${seconds}s" begin="${delay}s" calcMode="paced" repeatCount="indefinite"/>
-    <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.08;.9;1" dur="${seconds}s" begin="${delay}s" repeatCount="indefinite"/>
-  </g>
-</g>`;
-const art = w => {
-  const visual = w.visual ?? 'read';
-  return `<div class="project-art art--${esc(visual)}" aria-hidden="true"><span class="art-grid"></span><svg class="project-symbol" viewBox="0 0 192 168" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><g class="icon-motion"><g class="icon-lines">${glyphs[visual] ?? ''}</g><g class="icon-signals">${(signalRoutes[visual]??[]).map(routeSignal).join('')}</g></g></svg><span class="art-marker">+    +    +</span></div>`;
-};
+const art = w => renderProjectDemo(w);
 const card = (w, i) => `<article class="project project--feature">
   <div class="project-top"><span class="project-index">0${i + 1} / PRODUCT</span>${status(w)}</div>
   <div class="feature-body"><div class="feature-copy"><h3>${esc(w.name)}</h3><p class="project-subtitle">${esc(w.subtitle)}</p><p class="project-desc">${esc(w.what)}</p></div>${art(w)}</div>
   <div class="project-bottom"><span class="project-highlight">${esc(w.highlight)}</span>${links(w)}</div>
 </article>`;
-const small = w => `<article class="project project--compact"><div class="compact-top">${status(w)}</div><h3>${esc(w.name)}</h3>${w.subtitle ? `<p class="project-subtitle">${esc(w.subtitle)}</p>` : ''}<p class="project-desc">${esc(w.what)}</p>${links(w)}</article>`;
+const small = w => `<article class="project project--compact"><div class="compact-top">${status(w)}</div><h3>${esc(w.name)}</h3>${w.subtitle ? `<p class="project-subtitle">${esc(w.subtitle)}</p>` : ''}<p class="project-desc">${esc(w.what)}</p>${art(w)}${links(w)}</article>`;
 const flagship = w => `<article class="skill-feature"><div class="skill-copy"><div class="project-top"><span class="project-index">THE METHOD / OPEN SOURCE</span>${status(w)}</div><h3>${esc(w.name)}</h3><p class="project-subtitle">${esc(w.subtitle)}</p><p class="project-desc">${esc(w.what)}</p><pre><code>${(w.code ?? []).map(esc).join('\n')}</code></pre>${links(w)}</div>${art(w)}</article>`;
 const sectionHead = (index, title, sub, count) => `<header class="section-head"><div><p class="eyebrow"><span class="section-number">${index}</span> / ${esc(sub)}</p><h2>${esc(title)}</h2></div><span class="section-count">${String(count).padStart(2,'0')} 项</span></header>`;
 // All signal movement lives inside the SVG, including in script-free HTML viewers.
@@ -176,6 +120,7 @@ const html = `<!doctype html>
 
 <script src="${assetUrl('lang.js')}" defer></script>
 <script src="${assetUrl('flow.js')}" defer></script>
+<script src="${assetUrl('project-demos.js')}" defer></script>
 <script src="${assetUrl('ambient.js')}" defer></script>
 <script src="${assetUrl('qr.js')}" defer></script>
 </head>
@@ -264,7 +209,7 @@ mkdirSync('dist');
 for (const f of readdirSync('src')) cpSync(`src/${f}`, `dist/${f}`);
 writeFileSync('dist/index.html', html);
 mkdirSync('dist/en', { recursive: true });
-const enHtml = html
+const enHtml = site.works.reduce((page, work) => page.replace(renderProjectDemo(work), renderProjectDemo(work, 'en')), html)
   .replace('<html lang="zh-CN" data-palette="spectrum">','<html lang="en" data-palette="spectrum">')
   .replace('<title>Tealun Devs｜AI 独立开发者 · 产品、开源工具与 AI 技能</title>','<title>Tealun Devs | AI Indie Developer · Products, Open-Source Tools & AI Skills</title>')
   .replace('<meta name="description" content="Tealun（摆渡人）的 AI 独立开发作品集：通过 Vibe Coding 与 AI 辅助编程创造沫读、Tiko.day、Foodoot 等产品，分享开源工具、AI Agent 技能与开发工作流。">','<meta name="description" content="Tealun’s AI-powered indie developer portfolio: products including Moread, Tiko.day and Foodoot, plus open-source tools, AI agent skills and Vibe Coding workflows.">')

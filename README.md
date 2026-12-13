@@ -7,6 +7,8 @@ Tealun 摆渡人的独立产品、工具与 AI 技能作品集。静态站点，
 - `src/styles.css`：深浅双主题、原生明暗开关、分段产品叙事、响应式布局和键盘焦点样式。
 - `src/ambient.js`：正倒 T 形互锁拼图、速度场传输与扩散的动态光阵、指针拖尾；触屏不追踪指针、遵循减少动态效果、后台停止动画。无第三方资源、无数据采集。
 - `src/copper-*.png`：本地铜片基底帧，无 JavaScript 时仍显示，并可使用 CSS 渐变切换；生成脚本为 scripts/make-copper-fallback.py。
+- `scripts/project-demos.mjs`：为每个项目生成原创 SVG 流程演示，覆盖七天精读、日程协作、测量操作等，不复用单一图标。
+- `src/project-demos.js`：按视口、后台状态与减少动态效果偏好暂停演示；不添加第三方依赖。
 - `src/flow.js`：保存主题偏好并在离屏时暂停流程图。四路输入和三路输出由 build.mjs 生成原生 SVG 与 CSS 动画，无需脚本执行。
 - `src/_headers`：Cloudflare 安全响应头，仅允许同源脚本与样式。
 
@@ -48,4 +50,8 @@ git config --local core.hooksPath .githooks
 
 ## 作品字段
 
-`name`、`group`（products / tools / skills）、`status`、`what` 为必需字段；`subtitle`、`links`、`featured`、`visual`、`highlight`、`code` 为可选字段。上线状态仅在有可靠依据时标记；私有项目不提供私有仓库入口。更新作品资料后同步 `dataAsOf`。
+`name`、`group`（products / tools / skills）、`status`、`what` 为必需字段；`subtitle`、`links`、`featured`、`visual`、`highlight`、`code` 为可选字段。每项作品还须提供 `demo`：`kind` 对应图解模板，`zh` / `en` 分别保存 `labels` 与无障碍 `summary`。演示文案与说明仍以 `content/site.json` 为唯一来源；图解是流程示意，不是产品实录，也不新增产品能力承诺。上线状态仅在有可靠依据时标记；私有项目不提供私有仓库入口。更新作品资料后同步 `dataAsOf`。
+
+### 流程演示验证
+
+`node build.mjs && node tests/smoke.mjs` 同时检查全部项目的双语图解、七天阅读节点、Tiko.day 三种内容、文案转义，以及离屏、后台和减少动态效果的暂停/恢复逻辑。无 JavaScript 时保留完整图解；减少动态效果时显示静态完成态。手机窄屏的小项目卡片使用单列，保证流程图可读。
