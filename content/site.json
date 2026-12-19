@@ -18,8 +18,8 @@
         "url": "https://github.com/tealun"
       },
       {
-        "label": "X / @TealunDu",
-        "url": "https://x.com/TealunDu"
+        "label": "X / @Tealun",
+        "url": "https://x.com/Tealun"
       },
       {
         "label": "个人博客",
@@ -704,6 +704,142 @@
           ],
           "summary": "Organize manufacturing sources and technical parameters, structure precise explanations and review the article.",
           "title": "Manufacturing Tech Article"
+        }
+      }
+    },
+    {
+      "name": "AI Assistant Skills",
+      "subtitle": "AI 助理技能集",
+      "group": "skills",
+      "status": "open",
+      "what": "把真实协作里验证过的方法，抽象成任何用户和助理都能用的通用技能：不做应声虫、从收藏文章挖掘写作风格、把问题深度排查后分类处置。",
+      "links": [
+        {
+          "label": "在 GitHub 查看",
+          "url": "https://github.com/tealun/ai-assistant-skills"
+        }
+      ],
+      "demo": {
+        "kind": "assistant",
+        "zh": {
+          "labels": [
+            "经验沉淀",
+            "通用技能",
+            "照着执行"
+          ],
+          "summary": "真实协作经验沉淀为通用技能，助理按技能写明的步骤与边界执行。",
+          "title": "AI Assistant Skills"
+        },
+        "en": {
+          "labels": [
+            "Distill experience",
+            "Reusable skills",
+            "Follow the playbook"
+          ],
+          "summary": "Methods proven in real collaboration become reusable skills that an assistant follows step by step.",
+          "title": "AI Assistant Skills"
+        }
+      }
+    },
+    {
+      "name": "de-ai-flavor",
+      "subtitle": "去 AI 味写作",
+      "group": "skills",
+      "status": "open",
+      "what": "写中文成稿时避开十一类一眼假的写法，交付前逐类过稿：通用内核管扫雷，用户档案管对味，改稿带账本。",
+      "links": [
+        {
+          "label": "在 GitHub 查看",
+          "url": "https://github.com/tealun/de-ai-flavor"
+        }
+      ],
+      "demo": {
+        "kind": "flavor",
+        "zh": {
+          "labels": [
+            "原稿",
+            "逐类过稿",
+            "成稿"
+          ],
+          "summary": "原稿按十一类病灶逐类扫过，改掉机器痕迹，留下用户自己的口吻。",
+          "title": "de-ai-flavor"
+        },
+        "en": {
+          "labels": [
+            "Draft",
+            "Pass the checks",
+            "Final text"
+          ],
+          "summary": "A draft is swept category by category, removing machine traces while keeping the writer's own voice.",
+          "title": "de-ai-flavor"
+        }
+      }
+    },
+    {
+      "name": "Ebook Typesetting",
+      "subtitle": "电子书排版",
+      "group": "skills",
+      "status": "open",
+      "what": "把 Markdown 仓库、现成 EPUB 或收藏文章排成 EPUB、AZW3 与 A5 PDF 成品书：逐本主题封面、两级目录、图片真嵌入，交付前按实测清单验收。",
+      "links": [
+        {
+          "label": "在 GitHub 查看",
+          "url": "https://github.com/tealun/ebook-typesetting"
+        }
+      ],
+      "demo": {
+        "kind": "ebook",
+        "zh": {
+          "labels": [
+            "稿件",
+            "排版成书",
+            "三格式"
+          ],
+          "summary": "稿件经排版做成成品电子书，以 EPUB、AZW3 与 A5 PDF 三种格式交付。",
+          "title": "Ebook Typesetting"
+        },
+        "en": {
+          "labels": [
+            "Manuscript",
+            "Typeset the book",
+            "Three formats"
+          ],
+          "summary": "A manuscript is typeset into a finished ebook and delivered as EPUB, AZW3 and A5 PDF.",
+          "title": "Ebook Typesetting"
+        }
+      }
+    },
+    {
+      "name": "Print Design Skill",
+      "subtitle": "平面设计",
+      "group": "skills",
+      "status": "open",
+      "what": "按海报、画册、折页、菜单四类物料分别给创意方向、排版底线与印前标准，并覆盖成品交付：带出血的成品跨页，加可继续编辑的高清独立元素。",
+      "links": [
+        {
+          "label": "在 GitHub 查看",
+          "url": "https://github.com/tealun/print-design-skill"
+        }
+      ],
+      "demo": {
+        "kind": "print",
+        "zh": {
+          "labels": [
+            "设计稿",
+            "排版印前",
+            "成品交付"
+          ],
+          "summary": "设计稿经排版与印前检查，交付带出血的成品与可继续编辑的独立元素。",
+          "title": "Print Design Skill"
+        },
+        "en": {
+          "labels": [
+            "Design draft",
+            "Layout & prepress",
+            "Finished files"
+          ],
+          "summary": "A design goes through layout and prepress checks and is delivered as finished files plus editable elements.",
+          "title": "Print Design Skill"
         }
       }
     }

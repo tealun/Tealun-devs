@@ -129,10 +129,29 @@ const scenes = {
     text(77, 247, l[0]) + text(239, 247, l[1]) + text(399, 247, l[2]),
   article: (l) => rect(35, 91, 83, 94) + path('M47 110h58m-58 17h45m-45 17h53m-53 17h31', 'demo-faint') +
     wire('M129 139H194', 0, 7) + doc(204, 83, 71, 102) + wire('M285 139H345', 3, 7) +
-    doc(356, 83, 84, 102) + check(387, 172) + text(77, 247, l[0]) + text(239, 247, l[1]) + text(398, 247, l[2])
+    doc(356, 83, 84, 102) + check(387, 172) + text(77, 247, l[0]) + text(239, 247, l[1]) + text(398, 247, l[2]),
+  assistant: (l) => [64, 118, 172].map((y) => rect(30, y - 24, 78, 48) + path(`M44 ${y - 8}h50m-50 13h38m-38 13h44`, 'demo-faint')).join('') +
+    [64, 118, 172].map((y, i) => wire(`M108 ${y}C160 ${y} 170 138 202 138`, i * 1.6, 7)).join('') +
+    circle(240, 138, 34) + check(231, 133) +
+    wire('M274 138H336', 2, 7) + doc(348, 90, 84, 100) + group(path('M362 114h56m-56 14h56m-56 14h40', 'demo-accent'), 'demo-ink') +
+    text(69, 247, l[0]) + text(240, 247, l[1]) + text(390, 247, l[2]),
+  flavor: (l) => doc(34, 84, 78, 104) + path('M48 108q10-8 20 0t20 0t20 0M48 132q10-8 20 0t20 0t20 0M48 156q10-8 20 0t20 0t20 0', 'demo-faint') +
+    wire('M124 138H188', 0, 7) + path('M200 100h64l-24 34v34l-16 10v-44Z') +
+    wire('M276 138H340', 3, 7) + doc(352, 84, 84, 104) + group(path('M366 110h56m-56 15h56m-56 15h38', 'demo-accent'), 'demo-ink') + check(398, 166) +
+    text(73, 247, l[0]) + text(232, 247, l[1]) + text(394, 247, l[2]),
+  ebook: (l) => doc(30, 76, 58, 82) + doc(50, 100, 58, 82) +
+    wire('M120 138H184', 0, 7) + book(198, 92) +
+    wire('M294 138H344', 3, 7) +
+    [76, 126, 176].map((y, i) => rect(356, y, 92, 38, '', 5) + text(402, y + 25, ['EPUB', 'AZW3', 'PDF'][i], 'demo-mono')).join('') +
+    text(70, 247, l[0]) + text(242, 247, l[1]) + text(402, 247, l[2]),
+  print: (l) => rect(32, 80, 84, 108) + rect(44, 92, 60, 26, 'demo-faint') + path('M44 130h60m-60 13h60m-60 13h38', 'demo-faint') +
+    wire('M128 138H186', 0, 7) + rect(198, 84, 118, 104) + path('M257 84v104M210 100h36m-36 13h36m-36 13h24M268 100h36m-36 13h24m-24 13h36', 'demo-faint') +
+    wire('M328 138H382', 3, 7) + rect(394, 90, 50, 96) + group(path('M404 110h30m-30 13h30m-30 13h18', 'demo-accent'), 'demo-ink') +
+    path('M388 102V86h16M428 86h16v16M444 170v16h-16M404 186h-16v-16', 'demo-faint') +
+    text(74, 247, l[0]) + text(257, 247, l[1]) + text(419, 247, l[2])
 };
 
-const labelCounts = { read: 6, time: 5, measure: 3, food: 4, bazi: 3, loop: 5, card: 3, pdf: 2, carrot: 3, table: 3, archive: 3, write: 3, novel: 3, forward: 3, lexicon: 3, lab: 3, game: 3, design: 3, article: 3 };
+const labelCounts = { read: 6, time: 5, measure: 3, food: 4, bazi: 3, loop: 5, card: 3, pdf: 2, carrot: 3, table: 3, archive: 3, write: 3, novel: 3, forward: 3, lexicon: 3, lab: 3, game: 3, design: 3, article: 3, assistant: 3, flavor: 3, ebook: 3, print: 3 };
 export const demoKinds = Object.freeze(Object.keys(scenes));
 export function renderProjectDemo(work, locale = 'zh') {
   const demo = work.demo;

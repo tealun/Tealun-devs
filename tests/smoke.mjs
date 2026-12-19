@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 const site=JSON.parse(readFileSync('content/site.json','utf8'));
 const html=readFileSync('dist/index.html','utf8'),en=readFileSync('dist/en/index.html','utf8');
 const css=readFileSync('dist/styles.css','utf8'),ambient=readFileSync('dist/ambient.js','utf8'),flow=readFileSync('dist/flow.js','utf8'),lang=readFileSync('dist/lang.js','utf8');
-assert.equal(site.works.length,19);assert.deepEqual(['products','tools','skills'].map(g=>site.works.filter(w=>w.group===g).length),[8,6,5]);
+assert.equal(site.works.length,23);assert.deepEqual(['products','tools','skills'].map(g=>site.works.filter(w=>w.group===g).length),[8,6,9]);
 assert(!html.includes('Document Illustrator') && !en.includes('Document Illustrator'));
 assert(!site.works.some(w=>w.name==='Tchat'));assert.deepEqual(site.person.lead,['以AI为助力','让灵感持续落地']);assert.deepEqual(site.method.steps.map(s=>s.name),['想法','行动','检验','沉淀']);
 assert(site.works.some(w=>w.name==='沫读英语学习'));assert(site.works.some(w=>w.name==='Tiko.day 恰时'));assert(site.works.some(w=>w.subtitle==='精密测量3D实训室'));
