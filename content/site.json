@@ -842,6 +842,40 @@
           "title": "Print Design Skill"
         }
       }
+    },
+    {
+      "name": "agent-reliability",
+      "subtitle": "Agent 可靠性架构",
+      "group": "skills",
+      "status": "open",
+      "what": "让 AI Agent 不用人盯着也能可靠干活的工作架构：合同、恢复对账、独立验收等 11 条。",
+      "links": [
+        {
+          "label": "在 GitHub 查看",
+          "url": "https://github.com/tealun/agent-reliability"
+        }
+      ],
+      "demo": {
+        "kind": "reliability",
+        "zh": {
+          "labels": [
+            "写明合同",
+            "证据循环",
+            "独立验收"
+          ],
+          "summary": "先把目标、约束与验收条件写成可评估的合同，执行全程保留状态与证据，完成后对照合同独立验收。",
+          "title": "agent-reliability"
+        },
+        "en": {
+          "labels": [
+            "Contract first",
+            "Evidence loop",
+            "Independent check"
+          ],
+          "summary": "Write the goal, constraints and acceptance into an evaluable contract, keep state and evidence throughout the run, then verify the result against the contract independently.",
+          "title": "agent-reliability"
+        }
+      }
     }
   ],
   "method": {

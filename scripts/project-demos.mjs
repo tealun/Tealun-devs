@@ -148,10 +148,16 @@ const scenes = {
     wire('M128 138H186', 0, 7) + rect(198, 84, 118, 104) + path('M257 84v104M210 100h36m-36 13h36m-36 13h24M268 100h36m-36 13h24m-24 13h36', 'demo-faint') +
     wire('M328 138H382', 3, 7) + rect(394, 90, 50, 96) + group(path('M404 110h30m-30 13h30m-30 13h18', 'demo-accent'), 'demo-ink') +
     path('M388 102V86h16M428 86h16v16M444 170v16h-16M404 186h-16v-16', 'demo-faint') +
-    text(74, 247, l[0]) + text(257, 247, l[1]) + text(419, 247, l[2])
+    text(74, 247, l[0]) + text(257, 247, l[1]) + text(419, 247, l[2]),
+  reliability: (l) => doc(32, 88, 80, 100) + group(circle(88, 160, 10) + check(82, 158), 'demo-ink') +
+    wire('M124 138H192', 0, 7) +
+    group(rect(204, 92, 72, 92) + path('M204 116h72M216 136h48m-48 18h48m-48 18h30', 'demo-faint') + check(214, 148), 'demo-node', 0) +
+    wire('M288 138H340', 3, 7) + doc(352, 88, 84, 100) + group(path('M366 110h56m-56 15h56m-56 15h38', 'demo-accent'), 'demo-ink') + check(398, 166) +
+    wire('M394 206C336 232 168 232 84 202', 5, 9) +
+    text(72, 247, l[0]) + text(240, 247, l[1]) + text(394, 247, l[2])
 };
 
-const labelCounts = { read: 6, time: 5, measure: 3, food: 4, bazi: 3, loop: 5, card: 3, pdf: 2, carrot: 3, table: 3, archive: 3, write: 3, novel: 3, forward: 3, lexicon: 3, lab: 3, game: 3, design: 3, article: 3, assistant: 3, flavor: 3, ebook: 3, print: 3 };
+const labelCounts = { read: 6, time: 5, measure: 3, food: 4, bazi: 3, loop: 5, card: 3, pdf: 2, carrot: 3, table: 3, archive: 3, write: 3, novel: 3, forward: 3, lexicon: 3, lab: 3, game: 3, design: 3, article: 3, assistant: 3, flavor: 3, ebook: 3, print: 3, reliability: 3 };
 export const demoKinds = Object.freeze(Object.keys(scenes));
 export function renderProjectDemo(work, locale = 'zh') {
   const demo = work.demo;
